@@ -1,0 +1,6 @@
+{
+  "name": "Sword x Staff Compass",
+  "description": "Sword x Staff Compass keeps every skill, relic, companion, gift code, and event in one place, with live timers, tier lists, battle simulators, and planners.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
