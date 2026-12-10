@@ -57,17 +57,17 @@ export function ClassTreeSidebar({ activeClassId, onSelectClass }: ClassTreeSide
   return (
     <aside
       aria-label="Class progression tree"
-      className="rounded-3xl border border-white/10 bg-[#181026]/95 p-4 space-y-4 lg:sticky lg:top-20"
+      className="rounded-3xl border border-white/10 bg-[#0d1424]/95 p-4 space-y-4 lg:sticky lg:top-20"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <GitBranch className="w-4 h-4 text-amber-400" />
+          <GitBranch className="w-4 h-4 text-teal-400" />
           <h2 className="font-display text-sm font-bold text-white">Class Tree</h2>
         </div>
         <button
           type="button"
           onClick={() => setTreeExpanded((v) => !v)}
-          className="lg:hidden rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-purple-200 hover:text-white"
+          className="lg:hidden rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-semibold text-slate-300 hover:text-white"
         >
           {treeExpanded ? 'Hide' : 'Show'}
         </button>
@@ -87,7 +87,7 @@ export function ClassTreeSidebar({ activeClassId, onSelectClass }: ClassTreeSide
             return (
               <div
                 key={rootDef.code}
-                className="rounded-2xl border border-white/8 bg-[#110b1c]/90 p-3 space-y-2.5"
+                className="rounded-2xl border border-white/8 bg-[#080d18]/90 p-3 space-y-2.5"
               >
                 {/* Root T1 Class Node */}
                 <div className="flex flex-col items-center">
@@ -112,7 +112,7 @@ export function ClassTreeSidebar({ activeClassId, onSelectClass }: ClassTreeSide
                 </div>
 
                 {/* Branch Labels */}
-                <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-bold uppercase tracking-wider text-purple-300/60 pb-0.5">
+                <div className="grid grid-cols-2 gap-2 text-center text-[10px] font-bold uppercase tracking-wider text-slate-400 pb-0.5">
                   <span>{leftLabel}</span>
                   <span>{rightLabel}</span>
                 </div>
@@ -184,13 +184,13 @@ function ClassTreeNode({
       title={`Rank ${cls.rank} · ${cls.name}`}
       className={`group flex flex-col items-center gap-1 w-full rounded-xl p-1.5 transition-all ${
         active
-          ? 'bg-amber-400/18 ring-1 ring-amber-400 text-amber-200'
-          : 'hover:bg-white/[0.06] text-purple-100/80'
+          ? 'bg-teal-400/18 ring-1 ring-teal-400 text-teal-200'
+          : 'hover:bg-white/[0.06] text-slate-200/85'
       }`}
     >
       <span
-        className={`relative w-10 h-10 rounded-full overflow-hidden border flex items-center justify-center bg-[#19102a] transition-transform group-hover:scale-105 ${
-          active ? 'border-amber-400 shadow-lg shadow-amber-500/20' : 'border-white/15'
+        className={`relative w-10 h-10 rounded-full overflow-hidden border flex items-center justify-center bg-[#0f172a] transition-transform group-hover:scale-105 ${
+          active ? 'border-teal-400 shadow-lg shadow-teal-500/20' : 'border-white/15'
         }`}
       >
         <img
@@ -203,7 +203,7 @@ function ClassTreeNode({
       <span className="text-[11px] font-semibold leading-tight text-center truncate max-w-[92px]">
         {cls.name}
       </span>
-      <span className="text-[9px] text-purple-300/50 leading-none">
+      <span className="text-[9px] text-slate-400 leading-none">
         R{cls.rank}
       </span>
     </button>
@@ -240,11 +240,11 @@ export function ClassBannerHeader({
   return (
     <section
       aria-label={`${gameClass.name} overview`}
-      className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#211537] via-[#191128] to-[#130c20] p-5 sm:p-6 space-y-4"
+      className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#162238] via-[#0f172a] to-[#0a101d] p-5 sm:p-6 space-y-4"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-4 min-w-0">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-amber-400/30 bg-[#110b1c] overflow-hidden shrink-0 shadow-xl">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl border border-teal-400/30 bg-[#080d18] overflow-hidden shrink-0 shadow-xl">
             <img
               src={gameClass.icon}
               alt={gameClass.name}
@@ -253,16 +253,16 @@ export function ClassBannerHeader({
           </div>
           <div className="min-w-0 space-y-1.5">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-bold text-amber-300">Rank {gameClass.rank}</span>
+              <span className="font-bold text-teal-300">Rank {gameClass.rank}</span>
               {lineBranch && (
-                <span className="text-purple-200/65">· {lineBranch.label} line</span>
+                <span className="text-slate-300/75">· {lineBranch.label} line</span>
               )}
               <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${roleBadge.cls}`}>
                 <RoleIcon className="w-3 h-3" />
                 {gameClass.role}
               </span>
               {gameClass.unnamed && (
-                <span className="rounded-full border border-purple-400/35 bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-purple-200">
+                <span className="rounded-full border border-indigo-400/35 bg-indigo-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-indigo-200">
                   Upcoming S6 Name
                 </span>
               )}
@@ -270,7 +270,7 @@ export function ClassBannerHeader({
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               {gameClass.name}
             </h2>
-            <p className="text-xs sm:text-sm text-purple-100/80 leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-200/85 leading-relaxed max-w-2xl">
               {gameClass.description}
             </p>
           </div>
@@ -280,7 +280,7 @@ export function ClassBannerHeader({
           <div className="flex flex-col items-start sm:items-end gap-2 shrink-0">
             {actions}
             {techCount !== undefined && charmCount !== undefined && (
-              <div className="flex items-center gap-3 text-xs text-purple-200/75 tabular-nums">
+              <div className="flex items-center gap-3 text-xs text-slate-300/80 tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
                   {techCount} Techniques
@@ -303,14 +303,14 @@ export function ClassBannerHeader({
           const isCurrent = stepCls.id === gameClass.id;
           return (
             <div key={code} className="inline-flex items-center gap-1.5">
-              {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-purple-300/40" />}
+              {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-500" />}
               <button
                 type="button"
                 onClick={() => onSelectClass(stepCls.id)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium transition-colors ${
                   isCurrent
-                    ? 'bg-amber-400 text-[#130b1f] font-bold'
-                    : 'bg-white/[0.04] hover:bg-white/[0.09] text-purple-200/80 hover:text-white'
+                    ? 'bg-teal-400 text-[#06151c] font-bold'
+                    : 'bg-white/[0.04] hover:bg-white/[0.09] text-slate-300 hover:text-white'
                 }`}
               >
                 <img
@@ -339,12 +339,12 @@ export function SkillRangeGrid({ skill }: { skill: CompendiumSkill }) {
   for (let x = grid.minX; x <= grid.maxX; x++) xs.push(x);
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#110b1c] p-4 space-y-3">
+    <div className="rounded-2xl border border-white/10 bg-[#080d18] p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold uppercase tracking-wider text-purple-200/75">
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-300/80">
           Range and Area of Effect
         </span>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-purple-200/75">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-300/80">
           <span className="inline-flex items-center gap-1">
             <span className="w-3 h-3 rounded-xs bg-white border border-white/50" /> Caster
           </span>
@@ -352,7 +352,7 @@ export function SkillRangeGrid({ skill }: { skill: CompendiumSkill }) {
             <span className="w-3 h-3 rounded-xs bg-sky-500/75 border border-sky-300/60" /> Cast range
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-3 h-3 rounded-xs bg-amber-400/90 border border-amber-200" /> Effect AoE
+            <span className="w-3 h-3 rounded-xs bg-teal-400/90 border border-teal-200" /> Effect AoE
           </span>
           {rangeData?.anchor && rangeData.anchor.length > 0 && (
             <span className="inline-flex items-center gap-1">
@@ -363,7 +363,7 @@ export function SkillRangeGrid({ skill }: { skill: CompendiumSkill }) {
       </div>
 
       {!rangeData ? (
-        <p className="text-xs text-purple-200/65 py-4 text-center">
+        <p className="text-xs text-slate-400 py-4 text-center">
           Passive charm effect — activates automatically based on skill trigger conditions.
         </p>
       ) : (
@@ -379,11 +379,11 @@ export function SkillRangeGrid({ skill }: { skill: CompendiumSkill }) {
                 const role = grid.getCellRole(x, y);
                 const cellClass =
                   role === 'caster'
-                    ? 'bg-white text-[#130b1f] border-white font-extrabold'
+                    ? 'bg-white text-[#06151c] border-white font-extrabold'
                     : role === 'anchor'
-                    ? 'bg-rose-400 border-rose-200 text-[#130b1f]'
+                    ? 'bg-rose-400 border-rose-200 text-[#06151c]'
                     : role === 'hit'
-                    ? 'bg-amber-400/90 border-amber-200 text-[#130b1f]'
+                    ? 'bg-teal-400/90 border-teal-200 text-[#06151c]'
                     : role === 'skill'
                     ? 'bg-sky-500/35 border-sky-400/50'
                     : 'bg-white/[0.04] border-white/10';
@@ -432,15 +432,21 @@ export function SkillDetailModal({
         aria-modal="true"
         aria-label={skill.name}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl rounded-3xl border border-white/15 bg-[#181026] p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-xl rounded-3xl border border-white/15 bg-[#0f172a] p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
       >
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-16 h-16 rounded-full border-2 border-amber-400/50 bg-[#100a1b] p-2 shrink-0 flex items-center justify-center">
+            <div className={`w-16 h-16 rounded-2xl border-2 bg-[#080d18] p-1 shrink-0 flex items-center justify-center overflow-hidden ${
+              skill.rarity === 'Orange' || skill.rarity === 'Legendary'
+                ? 'border-amber-400/80 shadow-[0_0_15px_rgba(245,184,46,0.3)]'
+                : skill.rarity === 'Purple' || skill.rarity === 'Epic'
+                ? 'border-purple-400/70 shadow-[0_0_15px_rgba(168,85,247,0.25)]'
+                : 'border-sky-400/60 shadow-[0_0_15px_rgba(56,189,248,0.2)]'
+            }`}>
               {skill.icon ? (
-                <img src={skill.icon} alt={skill.name} className="w-full h-full object-contain" />
+                <img src={skill.icon} alt={skill.name} className="w-full h-full object-cover rounded-xl" />
               ) : (
-                <Sparkles className="w-7 h-7 text-amber-300" />
+                <Sparkles className="w-7 h-7 text-teal-300" />
               )}
             </div>
             <div className="min-w-0 space-y-1">
@@ -451,13 +457,13 @@ export function SkillDetailModal({
                 <span className={`px-2.5 py-0.5 rounded-full border font-bold ${rarColor}`}>
                   {skill.rarity}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-purple-100 font-medium">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-slate-200 font-medium">
                   {skill.kind}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-purple-200/80">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-slate-300">
                   {skill.element}
                 </span>
-                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-amber-300 font-semibold">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-teal-300 font-semibold">
                   Tier {skill.rankTier}
                 </span>
               </div>
@@ -468,7 +474,7 @@ export function SkillDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close skill details"
-            className="w-8 h-8 rounded-full border border-white/10 bg-white/5 hover:bg-white/15 flex items-center justify-center text-purple-200 hover:text-white shrink-0"
+            className="w-8 h-8 rounded-full border border-white/10 bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 hover:text-white shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -481,17 +487,17 @@ export function SkillDetailModal({
               alt=""
               className="w-7 h-7 rounded-full object-cover border border-white/15"
             />
-            <span className="text-purple-200/75">
+            <span className="text-slate-300">
               Unlocks on <strong className="text-white">{ownerClass.name}</strong> (Rank {ownerClass.rank})
             </span>
           </div>
         )}
 
-        <div className="rounded-2xl border border-white/10 bg-[#120c1d] p-4 space-y-1.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-purple-300/60">
+        <div className="rounded-2xl border border-white/10 bg-[#080d18] p-4 space-y-1.5">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
             Effect Description
           </div>
-          <p className="text-sm text-purple-50/90 leading-relaxed">{skill.description}</p>
+          <p className="text-sm text-slate-100/90 leading-relaxed">{skill.description}</p>
         </div>
 
         <SkillRangeGrid skill={skill} />
@@ -562,9 +568,9 @@ export function SkillsCompendiumPage({
     ) ?? CLASS_CHANGE_INFO.lines[0];
 
   const rarityRing = (r: SkillRarity) => {
-    if (r === 'Legendary') return 'border-amber-400/55 shadow-amber-500/15 bg-gradient-to-b from-amber-400/15 to-[#150e23]';
-    if (r === 'Epic') return 'border-purple-400/55 shadow-purple-500/15 bg-gradient-to-b from-purple-500/15 to-[#150e23]';
-    return 'border-sky-400/55 shadow-sky-500/15 bg-gradient-to-b from-sky-500/15 to-[#150e23]';
+    if (r === 'Legendary') return 'border-amber-400/55 shadow-amber-500/15 bg-gradient-to-b from-amber-400/12 to-[#0c1322]';
+    if (r === 'Epic') return 'border-purple-400/55 shadow-purple-500/15 bg-gradient-to-b from-purple-500/12 to-[#0c1322]';
+    return 'border-sky-400/55 shadow-sky-500/15 bg-gradient-to-b from-sky-500/12 to-[#0c1322]';
   };
 
   const rarityTag = (r: SkillRarity) => {
@@ -578,11 +584,11 @@ export function SkillsCompendiumPage({
       {/* Header & Global Counters */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-purple-300">Game Data</p>
+          <p className="text-xs font-semibold text-indigo-300">Game Data</p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
             Skills Compendium
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Every class skill tree, tier by tier. Select any class in the progression tree to browse its Techniques and Charms, inspect tactical AoE reach diagrams, or review Class Change requirements.
           </p>
         </div>
@@ -590,18 +596,18 @@ export function SkillsCompendiumPage({
         <dl className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 shrink-0">
           {[
             { value: GAME_CLASSES.length, label: 'Classes', color: 'text-white' },
-            { value: SKILLS_COMPENDIUM_ALL.length, label: 'Skills', color: 'text-purple-300' },
+            { value: SKILLS_COMPENDIUM_ALL.length, label: 'Skills', color: 'text-teal-300' },
             { value: totalTechs, label: 'Techniques', color: 'text-emerald-300' },
             { value: SKILLS_COMPENDIUM_ALL.length - totalTechs, label: 'Charms', color: 'text-sky-300' },
           ].map((st) => (
             <div
               key={st.label}
-              className="rounded-2xl border border-white/10 bg-[#1a1229] px-4 py-2.5 text-center"
+              className="rounded-2xl border border-white/10 bg-[#0f172a] px-4 py-2.5 text-center"
             >
               <dd className={`font-display text-xl font-extrabold tabular-nums ${st.color}`}>
                 {st.value}
               </dd>
-              <dt className="text-[11px] text-purple-200/65">{st.label}</dt>
+              <dt className="text-[11px] text-slate-400">{st.label}</dt>
             </div>
           ))}
         </dl>
@@ -609,7 +615,6 @@ export function SkillsCompendiumPage({
 
       {/* Main Split: Left Content + Right Sticky Class Tree Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_17.5rem] gap-6 items-start">
-        {/* Right Class Tree Sidebar (ordered 2nd on desktop, 1st or top on mobile? Keep sticky on right on desktop) */}
         <div className="lg:order-2">
           <ClassTreeSidebar
             activeClassId={selectedClassId}
@@ -632,7 +637,7 @@ export function SkillsCompendiumPage({
             charmCount={classSkills.filter((s) => s.kind === 'Charm').length}
             actions={
               <div className="flex flex-wrap items-center gap-1.5">
-                <div role="tablist" aria-label="Skills view" className="inline-flex p-1 rounded-xl border border-white/10 bg-[#110b1c]">
+                <div role="tablist" aria-label="Skills view" className="inline-flex p-1 rounded-xl border border-white/10 bg-[#080d18]">
                   <button
                     type="button"
                     role="tab"
@@ -640,8 +645,8 @@ export function SkillsCompendiumPage({
                     onClick={() => setModeTab('browse')}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                       modeTab === 'browse'
-                        ? 'bg-purple-500 text-white'
-                        : 'text-purple-200/75 hover:text-white'
+                        ? 'bg-teal-400 text-[#06151c]'
+                        : 'text-slate-300/80 hover:text-white'
                     }`}
                   >
                     Browse
@@ -653,8 +658,8 @@ export function SkillsCompendiumPage({
                     onClick={() => setModeTab('classchange')}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                       modeTab === 'classchange'
-                        ? 'bg-purple-500 text-white'
-                        : 'text-purple-200/75 hover:text-white'
+                        ? 'bg-teal-400 text-[#06151c]'
+                        : 'text-slate-300/80 hover:text-white'
                     }`}
                   >
                     Class Change
@@ -665,7 +670,7 @@ export function SkillsCompendiumPage({
                   <button
                     type="button"
                     onClick={() => onNavigate('/loadouts', 'Skill Loadouts')}
-                    className="rounded-xl border border-amber-400/40 bg-amber-400/10 hover:bg-amber-400/20 px-3 py-1.5 text-xs font-bold text-amber-300 transition-colors"
+                    className="rounded-xl border border-teal-400/40 bg-teal-400/10 hover:bg-teal-400/20 px-3 py-1.5 text-xs font-bold text-teal-300 transition-colors"
                   >
                     Community Loadouts →
                   </button>
@@ -679,7 +684,7 @@ export function SkillsCompendiumPage({
               {/* Filter & Search Bar */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="relative flex-1 max-w-md">
-                  <Search className="w-4 h-4 text-purple-300/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -690,16 +695,16 @@ export function SkillsCompendiumPage({
                         : `Search ${activeClass.name}'s skills…`
                     }
                     aria-label="Search skills"
-                    className="w-full rounded-xl border border-white/12 bg-[#110b1c] pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder:text-purple-200/45 focus:outline-none focus:border-purple-400"
+                    className="w-full rounded-xl border border-white/12 bg-[#080d18] pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400/75 focus:outline-none focus:border-teal-400"
                   />
                 </div>
 
-                <label className="inline-flex items-center gap-2 text-xs text-purple-200/80 cursor-pointer select-none">
+                <label className="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={searchAllClasses}
                     onChange={(e) => setSearchAllClasses(e.target.checked)}
-                    className="rounded border-white/25 bg-[#110b1c] accent-purple-500"
+                    className="rounded border-white/25 bg-[#080d18] accent-teal-400"
                   />
                   <span>Search all {SKILLS_COMPENDIUM_ALL.length} skills</span>
                 </label>
@@ -728,8 +733,8 @@ export function SkillsCompendiumPage({
                       onClick={() => setKindFilter(pill.key)}
                       className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                         kindFilter === pill.key
-                          ? 'bg-amber-400 text-[#130b1f]'
-                          : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
+                          ? 'bg-teal-400 text-[#06151c]'
+                          : 'border border-white/10 bg-[#0f172a] text-slate-300/80 hover:text-white'
                       }`}
                     >
                       {pill.dot && <span className={`w-2 h-2 rounded-full ${pill.dot}`} />}
@@ -739,7 +744,7 @@ export function SkillsCompendiumPage({
                   ))}
                 </div>
 
-                <div role="group" aria-label="Rarity filter" className="inline-flex p-1 rounded-xl border border-white/10 bg-[#1a1229]">
+                <div role="group" aria-label="Rarity filter" className="inline-flex p-1 rounded-xl border border-white/10 bg-[#0f172a]">
                   {(['All', 'Legendary', 'Epic', 'Rare'] as const).map((rar) => (
                     <button
                       key={rar}
@@ -747,8 +752,8 @@ export function SkillsCompendiumPage({
                       onClick={() => setRarityFilter(rar)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors ${
                         rarityFilter === rar
-                          ? 'bg-purple-500 text-white'
-                          : 'text-purple-200/75 hover:text-white'
+                          ? 'bg-sky-400 text-[#06151c]'
+                          : 'text-slate-300/80 hover:text-white'
                       }`}
                     >
                       {rar}
@@ -759,7 +764,7 @@ export function SkillsCompendiumPage({
 
               {/* Tier 1, Tier 2, Tier 3 Sections */}
               {filtered.length === 0 ? (
-                <div className="rounded-3xl border border-dashed border-white/15 bg-[#1a1229]/60 p-8 text-center text-sm text-purple-200/70">
+                <div className="rounded-3xl border border-dashed border-white/15 bg-[#0f172a]/60 p-8 text-center text-sm text-slate-400">
                   No skills match these filters.
                 </div>
               ) : (
@@ -770,11 +775,11 @@ export function SkillsCompendiumPage({
                     return (
                       <section key={tier} aria-label={`Tier ${tier}`} className="space-y-3">
                         <div className="flex items-center gap-2.5 border-b border-white/8 pb-2">
-                          <Layers className="w-4 h-4 text-amber-400" />
+                          <Layers className="w-4 h-4 text-teal-400" />
                           <h3 className="font-display text-base font-bold text-white">
                             Tier {tier}
                           </h3>
-                          <span className="text-xs text-purple-200/55 tabular-nums">
+                          <span className="text-xs text-slate-400 tabular-nums">
                             {tierSkills.length} {tierSkills.length === 1 ? 'skill' : 'skills'}
                           </span>
                         </div>
@@ -785,19 +790,25 @@ export function SkillsCompendiumPage({
                               key={sk.id}
                               type="button"
                               onClick={() => setSelectedSkill(sk)}
-                              className={`text-left rounded-2xl border p-4 flex items-start gap-3.5 transition-all hover:scale-[1.01] hover:border-amber-400/60 shadow-lg ${rarityRing(
+                              className={`text-left rounded-2xl border p-4 flex items-start gap-3.5 transition-all hover:scale-[1.01] hover:border-teal-400/60 shadow-lg ${rarityRing(
                                 sk.rarity
                               )}`}
                             >
-                              <div className="w-14 h-14 rounded-full border border-white/15 bg-[#0e0817] p-1.5 shrink-0 flex items-center justify-center">
+                              <div className={`w-14 h-14 rounded-2xl border-2 bg-[#070b14] p-1 shrink-0 flex items-center justify-center overflow-hidden ${
+                                sk.rarity === 'Orange' || sk.rarity === 'Legendary'
+                                  ? 'border-amber-400/80'
+                                  : sk.rarity === 'Purple' || sk.rarity === 'Epic'
+                                  ? 'border-purple-400/70'
+                                  : 'border-sky-400/60'
+                              }`}>
                                 {sk.icon ? (
                                   <img
                                     src={sk.icon}
                                     alt={sk.name}
-                                    className="w-full h-full object-contain"
+                                    className="w-full h-full object-cover rounded-xl"
                                   />
                                 ) : (
-                                  <Sparkles className="w-5 h-5 text-purple-300" />
+                                  <Sparkles className="w-5 h-5 text-teal-300" />
                                 )}
                               </div>
                               <div className="min-w-0 flex-1 space-y-1.5">
@@ -809,7 +820,7 @@ export function SkillsCompendiumPage({
                                     {sk.rarity}
                                   </span>
                                 </div>
-                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-purple-200/70">
+                                <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-300/75">
                                   <span
                                     className={`font-semibold ${
                                       sk.kind === 'Technique' ? 'text-emerald-300' : 'text-sky-300'
@@ -822,14 +833,14 @@ export function SkillsCompendiumPage({
                                   {searchAllClasses && (
                                     <>
                                       <span>·</span>
-                                      <span className="text-amber-300">{sk.className}</span>
+                                      <span className="text-teal-300">{sk.className}</span>
                                     </>
                                   )}
                                 </div>
-                                <p className="text-xs text-purple-100/80 leading-relaxed line-clamp-2">
+                                <p className="text-xs text-slate-200/80 leading-relaxed line-clamp-2">
                                   {sk.description}
                                 </p>
-                                <div className="text-[10px] font-semibold text-amber-300/80">
+                                <div className="text-[10px] font-semibold text-teal-300/85">
                                   View details &amp; AoE range →
                                 </div>
                               </div>
@@ -846,13 +857,13 @@ export function SkillsCompendiumPage({
             /* CLASS CHANGE & EVOLUTION REQUIREMENTS TAB */
             <div className="space-y-6">
               {changeLineInfo && (
-                <div className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4">
+                <div className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="space-y-1">
                       <h3 className="font-display text-lg font-bold text-white">
                         {changeLineInfo.name} Line · Class Change &amp; Skill Conversion
                       </h3>
-                      <p className="text-xs text-purple-200/70">
+                      <p className="text-xs text-slate-300/75">
                         {CLASS_CHANGE_INFO.freeDays}-day free switch window · {CLASS_CHANGE_INFO.undoHours}h undo grace · {CLASS_CHANGE_INFO.plans} saved plans ({CLASS_CHANGE_INFO.shifter})
                       </p>
                     </div>
@@ -874,16 +885,16 @@ export function SkillsCompendiumPage({
                           onClick={() => clsObj && setSelectedClassId(clsObj.id)}
                           className={`text-left rounded-2xl border p-4 space-y-2 transition-colors ${
                             isSelected
-                              ? 'border-amber-400 bg-amber-400/12'
-                              : 'border-white/8 bg-[#120c1d] hover:border-white/25'
+                              ? 'border-teal-400 bg-teal-400/12'
+                              : 'border-white/8 bg-[#080d18] hover:border-white/25'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-amber-300">
+                            <span className="text-xs font-bold text-teal-300">
                               Rank {tierEntry.rank}
                             </span>
                             {clsObj && (
-                              <span className="text-[11px] text-purple-200/60">
+                              <span className="text-[11px] text-slate-400">
                                 T{clsObj.rank}
                               </span>
                             )}
@@ -900,7 +911,7 @@ export function SkillsCompendiumPage({
                               {tierEntry.name}
                             </span>
                           </div>
-                          <p className="text-xs text-purple-200/75 leading-relaxed">
+                          <p className="text-xs text-slate-300/75 leading-relaxed">
                             {skillCount} convertible Techniques &amp; Charms
                           </p>
                         </button>
@@ -911,7 +922,7 @@ export function SkillsCompendiumPage({
               )}
 
               {/* Recommended Iconic Skills for the Class */}
-              <div className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4">
+              <div className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4">
                 <h3 className="font-display text-lg font-bold text-white">
                   Recommended Signature Kit for {activeClass.name}
                 </h3>
@@ -921,11 +932,11 @@ export function SkillsCompendiumPage({
                     { label: 'Core Charms', ids: activeClass.recommendedCharmIds },
                   ].map((group) => (
                     <div key={group.label} className="space-y-2.5">
-                      <p className="text-xs font-semibold text-purple-200/70">{group.label}</p>
+                      <p className="text-xs font-semibold text-slate-300/75">{group.label}</p>
                       <div className="space-y-2">
                         {group.ids.map((numId) => {
                           const sk = SKILLS_COMPENDIUM_ALL.find(
-                            (s) => s.id === `sk-${numId}`
+                            (s) => s.id === String(numId) || s.id === `sk-${numId}`
                           );
                           if (!sk) return null;
                           return (
@@ -933,18 +944,18 @@ export function SkillsCompendiumPage({
                               key={sk.id}
                               type="button"
                               onClick={() => setSelectedSkill(sk)}
-                              className="w-full text-left rounded-2xl border border-white/8 bg-[#120c1d] hover:border-amber-400/50 p-3 flex items-center gap-3 transition-colors"
+                              className="w-full text-left rounded-2xl border border-white/8 bg-[#080d18] hover:border-teal-400/50 p-3 flex items-center gap-3 transition-colors"
                             >
                               {sk.icon && (
                                 <img
                                   src={sk.icon}
                                   alt={sk.name}
-                                  className="w-9 h-9 rounded-full border border-white/15 object-contain bg-[#0e0817] p-1 shrink-0"
+                                  className="w-10 h-10 rounded-xl border border-white/20 object-cover bg-[#070b14] p-0.5 shrink-0"
                                 />
                               )}
                               <div className="min-w-0 flex-1">
                                 <div className="text-xs font-bold text-white truncate">{sk.name}</div>
-                                <div className="text-[11px] text-purple-200/60">
+                                <div className="text-[11px] text-slate-400">
                                   {sk.rarity} · {sk.element}
                                 </div>
                               </div>

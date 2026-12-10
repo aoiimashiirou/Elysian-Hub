@@ -8,22 +8,22 @@
 
 :root {
   color-scheme: dark;
-  --bg-canvas: #120c1d;
-  --bg-surface: #1a1229;
-  --bg-surface-elevated: #221736;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
-  --accent-gold: #f5b82e;
-  --accent-orange: #fb923c;
+  --bg-canvas: #080d18;
+  --bg-surface: #0f172a;
+  --bg-surface-elevated: #162238;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.2);
+  --accent-teal: #2dd4bf;
+  --accent-sky: #38bdf8;
   --accent-rose: #f43f5e;
   --accent-lime: #65e64b;
-  --accent-violet: #a855f7;
+  --accent-gold: #f5b82e;
 }
 
 html {
   font-family: var(--font-sans);
   background-color: var(--bg-canvas);
-  color: #f5f2fa;
+  color: #edf2fb;
   scroll-behavior: smooth;
 }
 
@@ -40,23 +40,23 @@ html {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom scrollbar for dark twilight canvas */
+/* Custom scrollbar for midnight obsidian canvas */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #100a1a;
+  background: #060a13;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.25);
+  background: rgba(56, 189, 248, 0.22);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(245, 184, 46, 0.45);
+  background: rgba(45, 212, 191, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

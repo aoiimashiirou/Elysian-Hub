@@ -179,7 +179,7 @@ export function LoadoutsPage({
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
             Community Loadouts
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Fresh community board starting clean — add your own Technique + Charm builds for any class and mode, attach up to 3 Fantomons, upvote builds that perform, or bookmark your favorites.
           </p>
         </div>
@@ -187,17 +187,17 @@ export function LoadoutsPage({
         <dl className="grid grid-cols-3 gap-2.5 shrink-0">
           {[
             { value: GAME_CLASSES.length, label: 'Classes', color: 'text-white' },
-            { value: '4 + 4', label: 'Skills per build', color: 'text-amber-300' },
-            { value: LOADOUT_MODES.length, label: 'Game modes', color: 'text-purple-300' },
+            { value: '4 + 4', label: 'Skills per build', color: 'text-teal-300' },
+            { value: LOADOUT_MODES.length, label: 'Game modes', color: 'text-sky-300' },
           ].map((st) => (
             <div
               key={st.label}
-              className="rounded-2xl border border-white/10 bg-[#1a1229] px-4 py-2.5 text-center"
+              className="rounded-2xl border border-white/10 bg-[#0f172a] px-4 py-2.5 text-center"
             >
               <dd className={`font-display text-xl font-extrabold tabular-nums ${st.color}`}>
                 {st.value}
               </dd>
-              <dt className="text-[11px] text-purple-200/65">{st.label}</dt>
+              <dt className="text-[11px] text-slate-400">{st.label}</dt>
             </div>
           ))}
         </dl>
@@ -226,7 +226,7 @@ export function LoadoutsPage({
               <h2 className="font-display text-xl font-bold text-white">
                 {activeClass.name} loadouts
               </h2>
-              <p className="text-xs text-purple-200/65 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Community-submitted builds for {activeClass.name} ({classLoadouts.length} posted so far).
               </p>
             </div>
@@ -240,8 +240,8 @@ export function LoadoutsPage({
               aria-expanded={composerOpen}
               className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors ${
                 composerOpen
-                  ? 'border border-white/15 bg-white/5 text-purple-100 hover:bg-white/10'
-                  : 'bg-amber-400 hover:bg-amber-300 text-[#130b1f] shadow-lg shadow-amber-500/15'
+                  ? 'border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
+                  : 'bg-teal-400 hover:bg-teal-300 text-[#06151c] shadow-lg shadow-teal-500/15'
               }`}
             >
               {composerOpen ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -267,8 +267,8 @@ export function LoadoutsPage({
                   onClick={() => setModeFilter(m)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                     modeFilter === m
-                      ? 'bg-purple-500 text-white'
-                      : 'border border-white/10 bg-[#1a1229] text-purple-200/75 hover:text-white'
+                      ? 'bg-sky-400 text-[#06151c]'
+                      : 'border border-white/10 bg-[#0f172a] text-slate-300/80 hover:text-white'
                   }`}
                 >
                   <span>{m}</span>
@@ -281,8 +281,8 @@ export function LoadoutsPage({
               onClick={() => setModeFilter('Saved')}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 modeFilter === 'Saved'
-                  ? 'bg-amber-400 text-[#130b1f]'
-                  : 'border border-white/10 bg-[#1a1229] text-purple-200/75 hover:text-white'
+                  ? 'bg-teal-400 text-[#06151c]'
+                  : 'border border-white/10 bg-[#0f172a] text-slate-300/80 hover:text-white'
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" />
@@ -294,25 +294,25 @@ export function LoadoutsPage({
           {composerOpen && (
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-amber-400/35 bg-[#1a1229] p-5 sm:p-6 space-y-5 shadow-2xl"
+              className="rounded-3xl border border-teal-400/35 bg-[#0f172a] p-5 sm:p-6 space-y-5 shadow-2xl"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/8 pb-3">
                 <div>
                   <h3 className="font-display text-lg font-bold text-white">
                     Post a {activeClass.name} Build
                   </h3>
-                  <p className="text-xs text-purple-200/70">
+                  <p className="text-xs text-slate-400">
                     Pick 1–4 Techniques, up to 4 Charms from your class evolution chain, and optionally up to 3 Fantomons.
                   </p>
                 </div>
-                <span className="text-xs font-mono-tabular font-bold text-amber-300">
+                <span className="text-xs font-mono-tabular font-bold text-teal-300">
                   {pickedTechs.length}/4 Techs · {pickedCharms.length}/4 Charms · {pickedFantomons.length}/3 Fantomons
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label htmlFor="lo-title" className="block text-xs font-semibold text-purple-200/80">
+                  <label htmlFor="lo-title" className="block text-xs font-semibold text-slate-300">
                     Build title (optional)
                   </label>
                   <input
@@ -322,11 +322,11 @@ export function LoadoutsPage({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder={`e.g. ${activeClass.name} Arena Burst`}
-                    className="w-full rounded-xl border border-white/12 bg-[#110b1c] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-purple-200/40"
+                    className="w-full rounded-xl border border-white/12 bg-[#080d18] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="lo-author" className="block text-xs font-semibold text-purple-200/80">
+                  <label htmlFor="lo-author" className="block text-xs font-semibold text-slate-300">
                     Your name (optional)
                   </label>
                   <input
@@ -336,14 +336,14 @@ export function LoadoutsPage({
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
                     placeholder="In-game name"
-                    className="w-full rounded-xl border border-white/12 bg-[#110b1c] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-purple-200/40"
+                    className="w-full rounded-xl border border-white/12 bg-[#080d18] px-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500"
                   />
                 </div>
               </div>
 
               {/* Game Mode Selector */}
               <div className="space-y-2">
-                <label htmlFor="lo-mode" className="block text-xs font-semibold text-purple-200/80">
+                <label htmlFor="lo-mode" className="block text-xs font-semibold text-slate-300">
                   Primary Game Mode
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
@@ -351,15 +351,15 @@ export function LoadoutsPage({
                     id="lo-mode"
                     value={primaryMode}
                     onChange={(e) => setPrimaryMode(e.target.value as LoadoutMode)}
-                    className="rounded-xl border border-white/15 bg-[#110b1c] px-3.5 py-2 text-xs font-semibold text-white"
+                    className="rounded-xl border border-white/15 bg-[#080d18] px-3.5 py-2 text-xs font-semibold text-white"
                   >
                     {LOADOUT_MODES.map((m) => (
-                      <option key={m} value={m} className="bg-[#1a1229]">
+                      <option key={m} value={m} className="bg-[#0f172a]">
                         {m}
                       </option>
                     ))}
                   </select>
-                  <span className="text-[11px] text-purple-200/60">Also fits:</span>
+                  <span className="text-[11px] text-slate-400">Also fits:</span>
                   {LOADOUT_MODES.filter((m) => m !== primaryMode)
                     .slice(0, 6)
                     .map((m) => {
@@ -371,8 +371,8 @@ export function LoadoutsPage({
                           onClick={() => toggleExtraMode(m)}
                           className={`rounded-full px-2.5 py-1 text-[11px] font-medium border transition-colors ${
                             active
-                              ? 'border-purple-400 bg-purple-500/20 text-white'
-                              : 'border-white/10 bg-white/[0.03] text-purple-200/70 hover:text-white'
+                              ? 'border-teal-400 bg-teal-400/20 text-white'
+                              : 'border-white/10 bg-white/[0.03] text-slate-300/75 hover:text-white'
                           }`}
                         >
                           {m}
@@ -399,14 +399,14 @@ export function LoadoutsPage({
                         className={`rounded-xl border p-2 flex items-center gap-2 text-left transition-colors ${
                           selected
                             ? 'border-emerald-400 bg-emerald-500/15 text-white'
-                            : 'border-white/8 bg-[#120c1d] text-purple-200/80 hover:border-white/25'
+                            : 'border-white/8 bg-[#080d18] text-slate-300 hover:border-white/25'
                         }`}
                       >
                         {sk.icon ? (
                           <img
                             src={sk.icon}
                             alt=""
-                            className="w-7 h-7 rounded-full object-contain bg-[#0c0714] p-0.5 shrink-0"
+                            className="w-7 h-7 rounded-full object-contain bg-[#060a13] p-0.5 shrink-0"
                           />
                         ) : (
                           <Sparkles className="w-5 h-5 text-emerald-300 shrink-0" />
@@ -436,14 +436,14 @@ export function LoadoutsPage({
                         className={`rounded-xl border p-2 flex items-center gap-2 text-left transition-colors ${
                           selected
                             ? 'border-sky-400 bg-sky-500/15 text-white'
-                            : 'border-white/8 bg-[#120c1d] text-purple-200/80 hover:border-white/25'
+                            : 'border-white/8 bg-[#080d18] text-slate-300 hover:border-white/25'
                         }`}
                       >
                         {sk.icon ? (
                           <img
                             src={sk.icon}
                             alt=""
-                            className="w-7 h-7 rounded-full object-contain bg-[#0c0714] p-0.5 shrink-0"
+                            className="w-7 h-7 rounded-full object-contain bg-[#060a13] p-0.5 shrink-0"
                           />
                         ) : (
                           <Sparkles className="w-5 h-5 text-sky-300 shrink-0" />
@@ -458,7 +458,7 @@ export function LoadoutsPage({
 
               {/* Fantomons Picker */}
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-amber-300">
+                <p className="text-xs font-semibold text-teal-300">
                   Fantomons ({pickedFantomons.length}/3 optional)
                 </p>
                 <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
@@ -471,8 +471,8 @@ export function LoadoutsPage({
                         onClick={() => toggleFantomonPick(f.id)}
                         className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
                           selected
-                            ? 'border-amber-400 bg-amber-400/20 text-amber-200'
-                            : 'border-white/10 bg-[#120c1d] text-purple-200/75 hover:text-white'
+                            ? 'border-teal-400 bg-teal-400/20 text-teal-200'
+                            : 'border-white/10 bg-[#080d18] text-slate-300/80 hover:text-white'
                         }`}
                       >
                         {f.image && (
@@ -487,7 +487,7 @@ export function LoadoutsPage({
 
               {/* Notes */}
               <div className="space-y-1.5">
-                <label htmlFor="lo-note" className="block text-xs font-semibold text-purple-200/80">
+                <label htmlFor="lo-note" className="block text-xs font-semibold text-slate-300">
                   Strategy note (optional)
                 </label>
                 <textarea
@@ -497,7 +497,7 @@ export function LoadoutsPage({
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="Share rotation order, Charm priorities, stat breakpoints, or matchups…"
-                  className="w-full rounded-xl border border-white/12 bg-[#110b1c] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-purple-200/40"
+                  className="w-full rounded-xl border border-white/12 bg-[#080d18] px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder:text-slate-500"
                 />
               </div>
 
@@ -507,13 +507,13 @@ export function LoadoutsPage({
                 <button
                   type="button"
                   onClick={() => setComposerOpen(false)}
-                  className="rounded-xl border border-white/12 px-4 py-2 text-xs font-semibold text-purple-200 hover:bg-white/5"
+                  className="rounded-xl border border-white/12 px-4 py-2 text-xs font-semibold text-slate-300 hover:bg-white/5"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-5 py-2 text-xs font-bold transition-colors"
+                  className="rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-5 py-2 text-xs font-bold transition-colors"
                 >
                   Publish loadout
                 </button>
@@ -523,9 +523,9 @@ export function LoadoutsPage({
 
           {/* Community Loadout List (Fresh Empty State Initially) */}
           {visibleLoadouts.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-white/15 bg-[#1a1229]/60 p-10 text-center space-y-3">
+            <div className="rounded-3xl border border-dashed border-white/15 bg-[#0f172a]/60 p-10 text-center space-y-3">
               <div className="w-12 h-12 rounded-2xl border border-white/10 bg-white/[0.04] flex items-center justify-center mx-auto">
-                <Shield className="w-6 h-6 text-purple-300/65" />
+                <Shield className="w-6 h-6 text-teal-300/70" />
               </div>
               <p className="font-display text-base font-bold text-white">
                 {modeFilter === 'Saved'
@@ -534,7 +534,7 @@ export function LoadoutsPage({
                   ? `No community loadouts for ${activeClass.name} yet`
                   : `No loadouts here yet for ${modeFilter}`}
               </p>
-              <p className="text-xs text-purple-200/70 max-w-md mx-auto">
+              <p className="text-xs text-slate-400 max-w-md mx-auto">
                 Everything starts fresh — click “+ Post a loadout” above to share the first community build for {activeClass.name}.
               </p>
             </div>
@@ -546,7 +546,7 @@ export function LoadoutsPage({
                 return (
                   <article
                     key={lo.id}
-                    className="rounded-3xl border border-white/10 bg-[#1a1229] p-5 space-y-4"
+                    className="rounded-3xl border border-white/10 bg-[#0f172a] p-5 space-y-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="space-y-1 min-w-0">
@@ -557,14 +557,14 @@ export function LoadoutsPage({
                           {lo.modes.map((m) => (
                             <span
                               key={m}
-                              className="rounded-full border border-purple-400/35 bg-purple-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-purple-200"
+                              className="rounded-full border border-sky-400/35 bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-200"
                             >
                               {m}
                             </span>
                           ))}
                         </div>
-                        <p className="text-xs text-purple-200/60">
-                          by <span className="text-purple-100 font-medium">{lo.author}</span> ·{' '}
+                        <p className="text-xs text-slate-400">
+                          by <span className="text-slate-200 font-medium">{lo.author}</span> ·{' '}
                           {new Date(lo.createdAt).toLocaleDateString()}
                         </p>
                       </div>
@@ -576,8 +576,8 @@ export function LoadoutsPage({
                           aria-pressed={upvoted}
                           className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
                             upvoted
-                              ? 'border-amber-400 bg-amber-400 text-[#130b1f]'
-                              : 'border-white/12 bg-white/[0.04] text-purple-100 hover:border-amber-400/50'
+                              ? 'border-teal-400 bg-teal-400 text-[#06151c]'
+                              : 'border-white/12 bg-white/[0.04] text-slate-200 hover:border-teal-400/50'
                           }`}
                         >
                           <ThumbsUp className="w-3.5 h-3.5" />
@@ -590,8 +590,8 @@ export function LoadoutsPage({
                           aria-label="Bookmark loadout"
                           className={`p-2 rounded-xl border transition-colors ${
                             saved
-                              ? 'border-amber-400/60 bg-amber-400/15 text-amber-300'
-                              : 'border-white/10 bg-white/[0.04] text-purple-200/70 hover:text-white'
+                              ? 'border-teal-400/60 bg-teal-400/15 text-teal-300'
+                              : 'border-white/10 bg-white/[0.04] text-slate-400 hover:text-white'
                           }`}
                         >
                           <Bookmark className="w-3.5 h-3.5" />
@@ -600,7 +600,7 @@ export function LoadoutsPage({
                           type="button"
                           onClick={() => onDeleteLoadout(lo.id)}
                           aria-label={`Delete ${lo.title}`}
-                          className="p-2 rounded-xl border border-white/10 bg-white/[0.04] text-purple-200/60 hover:text-rose-300 hover:border-rose-400/40 transition-colors"
+                          className="p-2 rounded-xl border border-white/10 bg-white/[0.04] text-slate-400 hover:text-rose-300 hover:border-rose-400/40 transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -621,13 +621,13 @@ export function LoadoutsPage({
                                 key={sid}
                                 type="button"
                                 onClick={() => setInspectedSkill(sk)}
-                                className="flex items-center gap-2 rounded-xl border border-white/8 bg-[#120c1d] hover:border-emerald-400/50 p-2 text-left transition-colors"
+                                className="flex items-center gap-2 rounded-xl border border-white/8 bg-[#080d18] hover:border-emerald-400/50 p-2 text-left transition-colors"
                               >
                                 {sk.icon && (
                                   <img
                                     src={sk.icon}
                                     alt=""
-                                    className="w-7 h-7 rounded-full object-contain bg-[#0c0714] p-0.5 shrink-0"
+                                    className="w-7 h-7 rounded-full object-contain bg-[#060a13] p-0.5 shrink-0"
                                   />
                                 )}
                                 <span className="text-xs font-semibold text-white truncate">
@@ -644,7 +644,7 @@ export function LoadoutsPage({
                           Charms
                         </p>
                         {lo.charms.length === 0 ? (
-                          <p className="text-xs text-purple-200/50 py-2">No Charms selected.</p>
+                          <p className="text-xs text-slate-400 py-2">No Charms selected.</p>
                         ) : (
                           <div className="grid grid-cols-2 gap-2">
                             {lo.charms.map((sid) => {
@@ -655,13 +655,13 @@ export function LoadoutsPage({
                                   key={sid}
                                   type="button"
                                   onClick={() => setInspectedSkill(sk)}
-                                  className="flex items-center gap-2 rounded-xl border border-white/8 bg-[#120c1d] hover:border-sky-400/50 p-2 text-left transition-colors"
+                                  className="flex items-center gap-2 rounded-xl border border-white/8 bg-[#080d18] hover:border-sky-400/50 p-2 text-left transition-colors"
                                 >
                                   {sk.icon && (
                                     <img
                                       src={sk.icon}
                                       alt=""
-                                      className="w-7 h-7 rounded-full object-contain bg-[#0c0714] p-0.5 shrink-0"
+                                      className="w-7 h-7 rounded-full object-contain bg-[#060a13] p-0.5 shrink-0"
                                     />
                                   )}
                                   <span className="text-xs font-semibold text-white truncate">
@@ -677,7 +677,7 @@ export function LoadoutsPage({
 
                     {lo.fantomons.length > 0 && (
                       <div className="flex flex-wrap items-center gap-2 pt-1">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300/80">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-teal-300/85">
                           Fantomons:
                         </span>
                         {lo.fantomons.map((fid) => {
@@ -699,7 +699,7 @@ export function LoadoutsPage({
                     )}
 
                     {lo.note && (
-                      <p className="rounded-2xl border border-white/8 bg-[#120c1d] p-3.5 text-xs sm:text-sm text-purple-100/85 leading-relaxed whitespace-pre-wrap">
+                      <p className="rounded-2xl border border-white/8 bg-[#080d18] p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap">
                         {lo.note}
                       </p>
                     )}

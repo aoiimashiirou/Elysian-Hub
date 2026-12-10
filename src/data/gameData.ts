@@ -3,6 +3,9 @@ import { SearchableItem } from '../utils/search';
 import { COMPANIONS } from './companionsData';
 import { FANTOMONS } from './fantomonsData';
 import { SKILLS_COMPENDIUM_ALL } from './skillsCompendiumData';
+import { RELICS_CATALOG } from './relicsData';
+import { GEM_FAMILIES } from './gemsData';
+import { COOKBOOK_DISHES, COOKBOOK_INGREDIENTS } from './cookbookData';
 
 export { COMPANIONS, FANTOMONS, SKILLS_COMPENDIUM_ALL };
 
@@ -51,27 +54,6 @@ export interface ClassTierEntry {
   coreSkills: string[];
 }
 
-export interface RelicEntry {
-  id: string;
-  name: string;
-  setName: string;
-  rarity: 'Mythic' | 'Legendary' | 'Epic' | 'Rare';
-  slot: 'Crown' | 'Blade' | 'Tome' | 'Sigil';
-  bonus: string;
-  source: string;
-}
-
-export interface MapPin {
-  id: string;
-  kingdom: 'Aethelburg' | 'Deepwood' | 'The Frostpeaks' | 'Lake Arcanum';
-  type: 'Chest' | 'Statue' | 'Portal' | 'Plant';
-  name: string;
-  xPct: number;
-  yPct: number;
-  reward: string;
-  respawn?: string;
-}
-
 export interface DirectorySection {
   id: string;
   title: string;
@@ -90,48 +72,64 @@ export interface DirectorySection {
 }
 
 export const SITE_STATS = [
-  { label: 'Skills', value: '376', color: 'text-purple-400', glow: 'from-purple-500/20 to-transparent' },
-  { label: 'Relics', value: '1,378', color: 'text-rose-400', glow: 'from-rose-500/20 to-transparent' },
-  { label: 'Companions', value: '50', color: 'text-lime-400', glow: 'from-lime-500/20 to-transparent' },
-  { label: 'Fantomons', value: '21', color: 'text-amber-400', glow: 'from-amber-500/20 to-transparent' },
+  { label: 'Skills', value: '376', color: 'text-sky-300', glow: 'from-sky-500/20 to-transparent' },
+  { label: 'Relics', value: '1,130', color: 'text-rose-400', glow: 'from-rose-500/20 to-transparent' },
+  { label: 'Companions', value: '50', color: 'text-emerald-300', glow: 'from-emerald-500/20 to-transparent' },
+  { label: 'Fantomons', value: '21', color: 'text-teal-300', glow: 'from-teal-500/20 to-transparent' },
 ];
 
-export const FEATURED_SLIDES = [
+export interface FeaturedSlide {
+  id: string;
+  title: string;
+  tabLabel: string;
+  description: string;
+  bullets: string[];
+  ctaLabel: string;
+  route: string;
+  image: string;
+  displayKind: 'image' | 'gantt';
+  accent: string;
+  ctaClass: string;
+}
+
+export const FEATURED_SLIDES: FeaturedSlide[] = [
   {
-    id: 'boss-simulator',
-    title: 'Boss Simulator',
-    tabLabel: 'Boss Simulator',
+    id: 'fantomons',
+    title: 'Fantomon Codex',
+    tabLabel: 'Fantomons',
     description:
-      'Take a party of up to six into the Crucible of Hieromon: pick a boss and its rank, watch the fight, and find the Techniques and Charms that hit it hardest.',
+      'All 21 Fantomons with Baby & Adult forms, cooldowns, stat curves, and community tier rankings.',
     bullets: [
-      'Crucible of Hieromon bosses',
-      'A party of up to six',
-      'Every tier, T1 to T8',
-      'Finds your best loadout',
+      'All 21 Fantomons',
+      'Baby & Adult skills',
+      'Stat growth preview',
+      'Community tier votes',
     ],
-    ctaLabel: 'Open Boss Simulator',
-    route: '/boss-simulator',
-    image: '/src/assets/images/showcase_boss_arena_1796713584654.jpg',
-    accent: 'from-amber-500/25 via-orange-500/10 to-transparent',
-    ctaClass: 'bg-amber-400 text-[#130b1f] hover:bg-amber-300',
+    ctaLabel: 'Open Fantomon Codex',
+    route: '/fantomons',
+    image: 'https://swordxstaff-compass.com/assets/pet-1611-Dv1MOx1x.png',
+    displayKind: 'image',
+    accent: 'from-teal-500/20 via-sky-500/10 to-transparent',
+    ctaClass: 'bg-teal-400 text-[#06151c] hover:bg-teal-300',
   },
   {
-    id: 'arena',
-    title: 'Arena Simulator',
-    tabLabel: 'Arena Simulator',
+    id: 'top-up-rewards',
+    title: 'Top-Up Rewards',
+    tabLabel: 'Top-Up Rewards',
     description:
-      'Build two teams and watch them fight on the game’s own maps, with its real skills, Charms, effects and AI. Or run up to a thousand fights to see who usually wins.',
+      'Every Stellaris Top-Up Reward tier from ~₱320 to ~₱9,600,000 (est. PHP) with full reward icons and wardrobe sets.',
     bullets: [
-      '1v1, 2v2 and 4v4',
-      'The game’s own maps',
-      'Dress every fighter',
-      'Odds from up to 1,000 fights',
+      '75 Stellaris tiers',
+      'Wardrobe & Stat Dishes',
+      'Spend progress tracker',
+      'Set previews',
     ],
-    ctaLabel: 'Open the Arena Simulator',
-    route: '/arena',
-    image: '/src/assets/images/showcase_boss_arena_1796713584654.jpg',
-    accent: 'from-rose-500/25 via-pink-500/10 to-transparent',
-    ctaClass: 'bg-rose-400 text-[#130b1f] hover:bg-rose-300',
+    ctaLabel: 'Open Top-Up Rewards',
+    route: '/top-up-rewards',
+    image: 'https://swordxstaff-compass.com/assets/stellaris-reward-37431-CaD2yOS0.webp',
+    displayKind: 'image',
+    accent: 'from-rose-500/20 via-pink-500/10 to-transparent',
+    ctaClass: 'bg-rose-400 text-[#06151c] hover:bg-rose-300',
   },
   {
     id: 'calendar',
@@ -141,9 +139,10 @@ export const FEATURED_SLIDES = [
     bullets: ['Live countdowns', 'Every event in full', 'Your server’s roadmap'],
     ctaLabel: 'Open Calendar',
     route: '/calendar',
-    image: '/src/assets/images/event_slime_collab_1796713586477.jpg',
-    accent: 'from-orange-500/25 via-amber-500/10 to-transparent',
-    ctaClass: 'bg-orange-400 text-[#130b1f] hover:bg-orange-300',
+    image: '',
+    displayKind: 'gantt',
+    accent: 'from-sky-500/20 via-cyan-500/10 to-transparent',
+    ctaClass: 'bg-sky-400 text-[#06151c] hover:bg-sky-300',
   },
   {
     id: 'companions',
@@ -153,22 +152,24 @@ export const FEATURED_SLIDES = [
     bullets: ['All 50 companions', 'Stat boost groups', 'Favorite gifts'],
     ctaLabel: 'Open Companions',
     route: '/companions',
-    image: '/src/assets/images/showcase_companions_1796713585353.jpg',
-    accent: 'from-lime-500/25 via-emerald-500/10 to-transparent',
-    ctaClass: 'bg-lime-400 text-[#130b1f] hover:bg-lime-300',
+    image: 'https://swordxstaff-compass.com/assets/companion-10608-z_Nq_e_e.webp',
+    displayKind: 'image',
+    accent: 'from-emerald-500/20 via-teal-500/10 to-transparent',
+    ctaClass: 'bg-emerald-400 text-[#06151c] hover:bg-emerald-300',
   },
   {
-    id: 'world-map',
-    title: 'World Map',
-    tabLabel: 'World Map',
+    id: 'relics',
+    title: 'Relic Collection Hub',
+    tabLabel: 'Relics',
     description:
-      'Every chest, statue, portal and plant in each kingdom, with a checklist of what you found.',
-    bullets: ['Every chest and statue', 'Gathering spots and timers', 'Tick off what you found'],
-    ctaLabel: 'Open World Map',
-    route: '/world-map',
-    image: '/src/assets/images/showcase_world_map_1796713585070.jpg',
-    accent: 'from-purple-500/25 via-violet-500/10 to-transparent',
-    ctaClass: 'bg-purple-400 text-[#130b1f] hover:bg-purple-300',
+      'All 1,130 relics across 8 kingdoms with set bonuses, elemental orbs, and drop sources.',
+    bullets: ['All 1,130 relics', '8 kingdom checkpoints', 'Set bonus & drop sources'],
+    ctaLabel: 'Open Relic Hub',
+    route: '/relics',
+    image: 'https://swordxstaff-compass.com/assets/gear-treasure_61301-D8d8LzkW.webp',
+    displayKind: 'image',
+    accent: 'from-indigo-500/20 via-sky-500/10 to-transparent',
+    ctaClass: 'bg-indigo-400 text-[#06151c] hover:bg-indigo-300',
   },
   {
     id: 'skills',
@@ -178,9 +179,10 @@ export const FEATURED_SLIDES = [
     bullets: ['Every class tree', 'Tier by tier', 'Reach diagrams'],
     ctaLabel: 'Open Skills',
     route: '/skills',
-    image: '/src/assets/images/showcase_boss_arena_1796713584654.jpg',
-    accent: 'from-indigo-500/25 via-purple-500/10 to-transparent',
-    ctaClass: 'bg-indigo-400 text-[#130b1f] hover:bg-indigo-300',
+    image: 'https://swordxstaff-compass.com/assets/skill-86-B0Ml-yj3.webp',
+    displayKind: 'image',
+    accent: 'from-cyan-500/20 via-indigo-500/10 to-transparent',
+    ctaClass: 'bg-cyan-400 text-[#06151c] hover:bg-cyan-300',
   },
 ];
 
@@ -228,7 +230,7 @@ export const MOST_USED_PAGES = [
   { rank: 3, title: 'Community Loadouts', subtitle: 'Builds shared by players…', route: '/loadouts', accent: 'from-emerald-500/20 to-teal-500/5' },
   { rank: 4, title: 'Am I on right track?', subtitle: 'Power pace, raids & log…', route: '/on-track', accent: 'from-cyan-500/20 to-blue-500/5' },
   { rank: 5, title: 'Class Tier List', subtitle: 'T1–T8 summary & voting…', route: '/class-tier-list', accent: 'from-slate-400/20 to-slate-600/5' },
-  { rank: 6, title: 'Primostar Calculator', subtitle: 'Haul & Astral Pact planner…', route: '/primostar-calculator', accent: 'from-purple-500/20 to-fuchsia-500/5' },
+  { rank: 6, title: 'Primostar Calculator', subtitle: 'Haul & Astral Pact planner…', route: '/primostar-calculator', accent: 'from-teal-500/20 to-sky-500/5' },
 ];
 
 export const DIRECTORY_SECTIONS: DirectorySection[] = [
@@ -237,7 +239,7 @@ export const DIRECTORY_SECTIONS: DirectorySection[] = [
     title: 'Events & Servers',
     subtitle: 'What is live, when the day resets, and how to prepare for season change.',
     accent: 'orange',
-    accentHex: '#fb923c',
+    accentHex: '#38bdf8',
     groups: [
       {
         label: 'Live & seasonal',
@@ -246,12 +248,6 @@ export const DIRECTORY_SECTIONS: DirectorySection[] = [
           { title: 'Before the Season Ends', description: 'What to finish before a season closes, Primostar goals, and Day 1 timeline.', route: '/season-end', badge: 'NEW' },
           { title: 'Guides', description: 'Every mechanic in the game explained cleanly: PvP, relics, dungeons, and systems.', route: '/guides', badge: 'NEW' },
           { title: 'Gift Codes', description: 'Working gift codes, what they give and how to redeem them.', route: '/codes' },
-        ],
-      },
-      {
-        label: 'Servers',
-        items: [
-          { title: 'Nexus Roadmap', description: 'Select your Nexus cluster and launch date to jump straight to your server day.', route: '/calendar' },
         ],
       },
     ],
@@ -284,7 +280,7 @@ export const DIRECTORY_SECTIONS: DirectorySection[] = [
     title: 'Planners',
     subtitle: 'Work out your pace, season haul, next bonus, or bundle value.',
     accent: 'lime',
-    accentHex: '#65e64b',
+    accentHex: '#34d399',
     groups: [
       {
         label: 'Levels & growth',
@@ -293,14 +289,8 @@ export const DIRECTORY_SECTIONS: DirectorySection[] = [
           { title: 'Levels & Pace', description: 'The XP and hours to your target level, in any season.', route: '/xp-calculator' },
           { title: 'Primostar Calculator', description: "Your Primostars at Season's End across S1–S5 level floors.", route: '/primostar-calculator', badge: 'UPDATED' },
           { title: 'Astral Pact Planner', description: 'Plot unlocked constellation stars and permanent stat bonuses.', route: '/primostar-planner', badge: 'NEW' },
-          { title: 'Cart Upgrades', description: 'What each Cart part makes per hour and what upgrades cost.', route: '/cart' },
-        ],
-      },
-      {
-        label: 'Fights',
-        items: [
-          { title: 'Boss Simulator', description: 'Take a party of up to six into the Crucible of Hieromon across T1 to T8.', route: '/boss-simulator' },
-          { title: 'Arena Simulator', description: 'Build two teams and run tactical fights or 1,000 odds simulations.', route: '/arena' },
+          { title: 'Cart Upgrades', description: 'What each Cart part makes per hour, storage cap, and exact upgrade costs.', route: '/cart', badge: 'UPDATED' },
+          { title: 'Dungeons & Challenges', description: 'Every daily dungeon room map, monster count, and rating chest tables across kingdoms.', route: '/dungeons', badge: 'NEW' },
         ],
       },
       {
@@ -318,13 +308,13 @@ export const DIRECTORY_SECTIONS: DirectorySection[] = [
     title: 'Game Data',
     subtitle: 'Every skill, creature, relic and recipe in the game.',
     accent: 'violet',
-    accentHex: '#a855f7',
+    accentHex: '#818cf8',
     groups: [
       {
         label: 'Your hero',
         items: [
-          { title: 'Gear & Gems', description: 'Upgrade costs level by level, gear resonance bonuses and every gear set.', route: '/gear' },
-          { title: 'Relic Collection Hub', description: 'The 1,378-relic catalog, with your collection and set progress.', route: '/relics' },
+          { title: 'Gems', description: 'All 8 gem families, gear slots, Tier 1–15 scaling percentages, and merge costs.', route: '/gems', badge: 'UPDATED' },
+          { title: 'Relic Collection Hub', description: 'The 1,130-relic catalog across 8 kingdoms, with your collection, set bonuses, and sources.', route: '/relics', badge: 'UPDATED' },
           { title: 'Level Caps', description: 'How high your skills, gear, Fantomons and relics can go at your level.', route: '/xp-calculator' },
         ],
       },
@@ -338,15 +328,13 @@ export const DIRECTORY_SECTIONS: DirectorySection[] = [
       {
         label: 'Battles & dungeons',
         items: [
-          { title: 'Dungeons & Challenges', description: "Every dungeon's room map, monsters, bonus rooms and rating chests.", route: '/boss-simulator' },
-          { title: 'Battle Rules & PvP', description: 'How hits, crits, blocks, elements and realm gaps work, with the game’s own numbers.', route: '/arena' },
+          { title: 'Dungeons & Challenges', description: 'Every daily dungeon room map, monster count, and rating chest tables across kingdoms.', route: '/dungeons' },
         ],
       },
       {
-        label: 'World & guild',
+        label: 'Kitchen & cooking',
         items: [
-          { title: 'World Map', description: 'Every chest, statue, portal and plant in each kingdom, with a checklist of what you found.', route: '/world-map' },
-          { title: 'Cookbook', description: 'Every cooked dish, and where to find each ingredient.', route: '/cookbook', badge: 'UPDATED' },
+          { title: 'Cookbook', description: 'All 95 cooked dishes, combat & permanent buffs, pantry planner, and ingredient drop locations.', route: '/cookbook', badge: 'UPDATED' },
         ],
       },
     ],
@@ -621,38 +609,14 @@ export const SKILLS_COMPENDIUM: SkillEntry[] = [
   },
 ];
 
-export const RELICS: RelicEntry[] = [
-  { id: 'rel-1', name: 'Crown of Astrea', setName: 'Astral Compass', rarity: 'Mythic', slot: 'Crown', bonus: '+14% All DMG & +8% Speed', source: 'Crucible T6+' },
-  { id: 'rel-2', name: 'Whitebark Blade', setName: 'Winter Vanguard', rarity: 'Legendary', slot: 'Blade', bonus: '+18% Physical Crit DMG', source: 'Winter Patch / Chests' },
-  { id: 'rel-3', name: 'Obsidian Sword', setName: 'Shadow Pact', rarity: 'Legendary', slot: 'Blade', bonus: '+15% Backstab & Penetration', source: 'Abyssal Shop' },
-  { id: 'rel-4', name: 'Galeshear Blade', setName: 'Tempest Crest', rarity: 'Legendary', slot: 'Blade', bonus: '+12% Aero DMG & +1 Move Range', source: 'Deepwood Boss' },
-  { id: 'rel-5', name: 'Codex of Hieromon', setName: 'Astral Compass', rarity: 'Mythic', slot: 'Tome', bonus: '+20% Technique Scaling', source: 'Crucible T5+' },
-  { id: 'rel-6', name: 'Azure Slime Sigil', setName: 'Tempest Collab', rarity: 'Mythic', slot: 'Sigil', bonus: '+16% Shield Strength & Hydro RES', source: 'Slime Collab Event' },
-  { id: 'rel-7', name: 'Sunlit Porcelain Seal', setName: 'Noble Ritual', rarity: 'Epic', slot: 'Sigil', bonus: '+10% Companion Affinity & Healing', source: 'Chic Chores Event' },
-  { id: 'rel-8', name: 'Frostpeak Astrolabe', setName: 'Astral Compass', rarity: 'Legendary', slot: 'Tome', bonus: '-1 Turn Cooldown on Battle Start', source: 'Frostpeaks Statue' },
-];
-
-export const WORLD_MAP_PINS: MapPin[] = [
-  { id: 'pin-1', kingdom: 'Aethelburg', type: 'Chest', name: 'Royal Courtyard Gilded Chest', xPct: 53, yPct: 52, reward: 'Dawnium x120, Relic Shard x5' },
-  { id: 'pin-2', kingdom: 'Aethelburg', type: 'Statue', name: 'Statue of the First Compass', xPct: 45, yPct: 57, reward: '+40 Stamina Cap & Teleport' },
-  { id: 'pin-3', kingdom: 'Deepwood', type: 'Chest', name: 'Elder Oak Hidden Cache', xPct: 24, yPct: 33, reward: 'Skill Tome x4, Gold x15,000' },
-  { id: 'pin-4', kingdom: 'Deepwood', type: 'Portal', name: 'Eldoria Warp Gate', xPct: 33, yPct: 45, reward: 'Fast Travel Unlocked' },
-  { id: 'pin-5', kingdom: 'Deepwood', type: 'Plant', name: 'Moonpetal Herb Cluster', xPct: 21, yPct: 60, reward: 'Cookbook Ingredient x3', respawn: '4h' },
-  { id: 'pin-6', kingdom: 'The Frostpeaks', type: 'Statue', name: 'Glacier Warden Shrine', xPct: 72, yPct: 20, reward: 'Primostar x80' },
-  { id: 'pin-7', kingdom: 'The Frostpeaks', type: 'Portal', name: 'Rift of Astral Ice', xPct: 66, yPct: 14, reward: 'Boss Shortcut' },
-  { id: 'pin-8', kingdom: 'Lake Arcanum', type: 'Chest', name: 'Sunken Watchtower Vault', xPct: 68, yPct: 36, reward: 'Legendary Relic Fragment x2' },
-  { id: 'pin-9', kingdom: 'Lake Arcanum', type: 'Plant', name: 'Dewdrop Lotus Patch', xPct: 77, yPct: 54, reward: 'Affinity Tea Leaf x4', respawn: '2h' },
-];
-
 export const WHATS_NEW = [
+  { dateDay: '8', dateMonth: 'Dec', tag: 'Updated', text: 'Relic Collection Hub upgraded with all 1,130 relics, Gems database, and 95-dish Cookbook.', route: '/relics' },
   { dateDay: '8', dateMonth: 'Dec', tag: 'Updated', text: 'Server Calendar streamlined to 144-milestone Server Roadmap and 7:00 AM PHT daily reset clock.', route: '/calendar' },
   { dateDay: '8', dateMonth: 'Dec', tag: 'New', text: 'Added Am I on Right Track?, Primostar Planner, Spending Tools & Treasure Hunt.', route: '/on-track' },
   { dateDay: '8', dateMonth: 'Dec', tag: 'New', text: 'Before the Season Ends checklist, Guides hub, and fresh Community Loadouts added.', route: '/season-end' },
   { dateDay: '8', dateMonth: 'Dec', tag: 'Improved', text: 'Class & Fantomon Tier Lists updated with T1–T8 summary & Codex/Tier List split.', route: '/class-tier-list' },
   { dateDay: '7', dateMonth: 'Dec', tag: 'Improved', text: 'Daily server reset calibrated to 7:00 AM Philippine Time (PHT).', route: '/calendar' },
   { dateDay: '6', dateMonth: 'Dec', tag: 'Improved', text: 'Dated events and weekly Grand Treasure Hunts integrated on your server roadmap.', route: '/treasure-hunt' },
-  { dateDay: '5', dateMonth: 'Dec', tag: 'Updated', text: 'Full 376-skill Compendium and 21-Fantomon Codex updated.', route: '/fantomons' },
-  { dateDay: '4', dateMonth: 'Dec', tag: 'New', text: 'Crucible T8 Boss Simulator damage multipliers calibrated.', route: '/boss-simulator' },
 ];
 
 export const SEARCH_INDEX: SearchableItem[] = [
@@ -684,13 +648,39 @@ export const SEARCH_INDEX: SearchableItem[] = [
     route: '/companions',
     keywords: `${c.origin} ${c.statBoost} ${c.companionClass} ${c.favoriteGift}`,
   })),
-  ...RELICS.map((r) => ({
+  ...RELICS_CATALOG.map((r) => ({
     id: `rel-${r.id}`,
     title: r.name,
-    subtitle: `${r.setName} Set · ${r.bonus}`,
+    subtitle: `${r.rarity}${r.kingdom ? ` · ${r.kingdom}` : ''} · ${r.stats.join(', ')} ${r.statValue}`,
     category: 'Relic',
     route: '/relics',
-    keywords: `${r.rarity} ${r.slot}`,
+    keywords: `${r.rarity} ${r.element ?? ''} ${r.kingdom ?? ''} ${r.stats.join(' ')}`,
+  })),
+  ...GEM_FAMILIES.map((g) => ({
+    id: `gem-${g.name.toLowerCase()}`,
+    title: g.name,
+    subtitle: `${g.slots.join(' · ')} · ${g.effect}`,
+    category: 'Gem',
+    route: '/gems',
+    keywords: `${g.slots.join(' ')} ${g.effect} ${g.about}`,
+  })),
+  ...COOKBOOK_DISHES.map((d) => ({
+    id: `dish-${d.id}`,
+    title: d.name,
+    subtitle: d.buff
+      ? `${d.buff.kingdom} · ${d.buff.combat.map((c) => `${c.stat} ${c.value}`).join(', ')}`
+      : 'Cooked healing dish',
+    category: 'Cookbook',
+    route: '/cookbook',
+    keywords: `${d.buff?.kingdom ?? ''} ${d.buff?.combat.map((c) => c.stat).join(' ') ?? ''} ${d.buff?.ingredients?.join(' ') ?? ''}`,
+  })),
+  ...COOKBOOK_INGREDIENTS.map((ing) => ({
+    id: `ing-${ing.id}`,
+    title: ing.name,
+    subtitle: `${ing.rarity} · ${ing.regions.join(', ') || 'Shop / Special'}`,
+    category: 'Ingredient',
+    route: '/cookbook',
+    keywords: `${ing.regions.join(' ')} ${ing.sources.map((s) => s.type).join(' ')}`,
   })),
   ...FANTOMONS.map((f) => ({
     id: `fan-${f.id}`,

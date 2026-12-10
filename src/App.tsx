@@ -1,12 +1,9 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Gift, Heart } from 'lucide-react';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import { CompassMark } from './components/CompassMark';
 import {
   SearchModal,
-  DailyGiftModal,
-  FeedbackModal,
   DataModal,
 } from './components/Overlays';
 import { HomePage } from './pages/HomePage';
@@ -16,11 +13,9 @@ import {
   XpCalculatorPage,
 } from './pages/CoreToolsPages';
 import { CalendarCompassPage } from './pages/CalendarCompassPage';
-import {
-  BossSimulatorPage,
-  ArenaSimulatorPage,
-} from './pages/SimulatorsPages';
+import { CartUpgradesPage } from './pages/CartUpgradesPage';
 import { SkillsCompendiumPage } from './pages/SkillsCompendiumPage';
+import { DungeonsPage } from './pages/DungeonsPage';
 import { LoadoutsPage } from './pages/LoadoutsPage';
 import { SeasonEndPage, GuidesPage } from './pages/SeasonEndAndGuidesPages';
 import { OnTrackPage } from './pages/OnTrackPage';
@@ -28,11 +23,11 @@ import { PrimostarWorkbenchPage } from './pages/PrimostarPages';
 import { SpendingPlannerPage, TreasureHuntPage } from './pages/SpendingAndHuntPages';
 import {
   CompanionsPage,
-  RelicsPage,
   FantomonsPage,
-  WorldMapPage,
-  SecondaryRoutePage,
 } from './pages/DatabaseAndWorldPages';
+import { RelicsPage } from './pages/RelicsPage';
+import { GemsPage } from './pages/GemsPage';
+import { CookbookPage } from './pages/CookbookPage';
 import { getDailyResetInfo } from './utils/timers';
 import { useCompassState } from './utils/storage';
 import { toggleTierVote } from './utils/tierVoting';
@@ -45,8 +40,6 @@ export default function App() {
   const [language, setLanguage] = useState('EN');
 
   const [searchOpen, setSearchOpen] = useState(false);
-  const [giftOpen, setGiftOpen] = useState(false);
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [dataOpen, setDataOpen] = useState(false);
 
   const { state, updateState, recordRecentPage } = useCompassState();
@@ -75,8 +68,6 @@ export default function App() {
         setSearchOpen((v) => !v);
       } else if (e.key === 'Escape') {
         setSearchOpen(false);
-        setGiftOpen(false);
-        setFeedbackOpen(false);
         setDataOpen(false);
       }
     };
@@ -111,7 +102,6 @@ export default function App() {
             userState={state}
             onNavigate={navigate}
             onOpenSearch={() => setSearchOpen(true)}
-            onOpenFeedback={() => setFeedbackOpen(true)}
           />
         );
       case '/on-track':
@@ -128,12 +118,8 @@ export default function App() {
             nowMs={nowMs}
             resetInfo={resetInfo}
             serverLaunchDate={state.serverLaunchDate}
-            selectedNexusServer={state.selectedNexusServer}
             onSetLaunchDate={(dateIso) =>
               updateState((prev) => ({ ...prev, serverLaunchDate: dateIso }))
-            }
-            onSetNexusServer={(selectedNexusServer) =>
-              updateState((prev) => ({ ...prev, selectedNexusServer }))
             }
             onNavigate={navigate}
           />
@@ -251,10 +237,10 @@ export default function App() {
             }
           />
         );
-      case '/boss-simulator':
-        return <BossSimulatorPage />;
-      case '/arena':
-        return <ArenaSimulatorPage />;
+      case '/cart':
+        return <CartUpgradesPage />;
+      case '/dungeons':
+        return <DungeonsPage />;
       case '/primostar-calculator':
       case '/primostar-planner':
         return (
@@ -295,6 +281,18 @@ export default function App() {
                   : [...prev.collectedRelics, id],
               }))
             }
+            onBatchUpdateRelics={(ids, mode) =>
+              updateState((prev) => {
+                const set = new Set(prev.collectedRelics);
+                if (mode === 'add') {
+                  for (const id of ids) set.add(id);
+                } else {
+                  for (const id of ids) set.delete(id);
+                }
+                return { ...prev, collectedRelics: Array.from(set) };
+              })
+            }
+            onNavigate={navigate}
           />
         );
       case '/fantomons':
@@ -312,27 +310,26 @@ export default function App() {
             }
           />
         );
-      case '/world-map':
+      case '/gems':
+      case '/gear':
+        return <GemsPage />;
+      case '/cookbook':
+        return <CookbookPage />;
+      default:
         return (
-          <WorldMapPage
-            foundMapPins={state.foundMapPins}
-            onTogglePin={(id) =>
-              updateState((prev) => ({
-                ...prev,
-                foundMapPins: prev.foundMapPins.includes(id)
-                  ? prev.foundMapPins.filter((p) => p !== id)
-                  : [...prev.foundMapPins, id],
-              }))
-            }
+          <HomePage
+            nowMs={nowMs}
+            resetInfo={resetInfo}
+            userState={state}
+            onNavigate={navigate}
+            onOpenSearch={() => setSearchOpen(true)}
           />
         );
-      default:
-        return <SecondaryRoutePage route={route} />;
     }
   };
 
   return (
-    <div className="min-h-screen flex bg-[#120c1d] text-[#f5f2fa]">
+    <div className="min-h-screen flex bg-[#080d18] text-[#edf2fb]">
       <Sidebar
         currentRoute={route}
         onNavigate={navigate}
@@ -342,7 +339,6 @@ export default function App() {
         onCloseMobile={() => setMobileMenuOpen(false)}
         recentPages={state.recentPages}
         onOpenData={() => setDataOpen(true)}
-        onOpenFeedback={() => setFeedbackOpen(true)}
       />
 
       <div className="flex-1 min-w-0 flex flex-col">
@@ -363,80 +359,35 @@ export default function App() {
           aria-label="Sources"
           className="max-w-[1200px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 border-t border-white/8"
         >
-          <p className="text-xs font-semibold text-purple-200/75 mb-1.5">Sources</p>
-          <p className="text-xs text-purple-200/55 leading-relaxed max-w-4xl">
+          <p className="text-xs font-semibold text-slate-300 mb-1.5">Sources</p>
+          <p className="text-xs text-slate-400 leading-relaxed max-w-4xl">
             Across the site: Sword x Staff game data, tsueken.com, Loot & Waifus, Game.guide, Prydwen, EOG, QY Maple. Game names, skill text and numbers come from the game itself; research, formulas and tables by others are credited on the page that uses them.
           </p>
         </section>
 
         {/* Footer */}
-        <footer className="border-t border-white/8 bg-[#0f0919]">
+        <footer className="border-t border-white/8 bg-[#060a13]">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-center gap-3 shrink-0">
               <CompassMark className="w-7 h-7" />
               <div>
-                <div className="text-[11px] text-purple-200/65 leading-none">Sword x Staff</div>
-                <div className="font-display text-sm font-bold text-amber-400">Compass</div>
+                <div className="text-[11px] text-sky-200/70 leading-none">Sword x Staff</div>
+                <div className="font-display text-sm font-bold text-teal-300">Elysian Hub</div>
               </div>
             </div>
 
-            <p className="text-xs text-purple-200/55 max-w-xl leading-relaxed">
+            <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
               An unofficial fan-made tool. All game assets, images, trademarks, and titles belong to their respective owners (Boltray Games). Nothing here is affiliated with or endorsed by them.
             </p>
-
-            <div className="flex items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setFeedbackOpen(true)}
-                className="rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 px-3.5 py-2 text-xs font-medium text-purple-100 transition-colors"
-              >
-                Send feedback
-              </button>
-              <button
-                type="button"
-                onClick={() => setFeedbackOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-3.5 py-2 text-xs font-bold transition-colors"
-              >
-                <Heart className="w-3.5 h-3.5 fill-current" />
-                <span>Support the site</span>
-              </button>
-            </div>
           </div>
         </footer>
       </div>
-
-      {/* Right-Edge Daily Gift Tab */}
-      <button
-        type="button"
-        onClick={() => setGiftOpen(true)}
-        aria-label="Daily gift"
-        className="fixed bottom-6 right-5 sm:bottom-auto sm:right-0 sm:top-1/2 sm:-translate-y-1/2 z-30 rounded-full sm:rounded-r-none sm:rounded-l-xl border sm:border-r-0 border-white/15 bg-[#1d142e]/95 hover:bg-amber-400 hover:text-[#130b1f] text-purple-100 p-2.5 shadow-xl transition-colors"
-      >
-        <Gift className="w-4 h-4" />
-      </button>
 
       {/* Modals */}
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
         onNavigate={navigate}
-      />
-      <DailyGiftModal
-        open={giftOpen}
-        onClose={() => setGiftOpen(false)}
-        claimedDays={state.claimedGiftDays}
-        onClaimDay={(day) =>
-          updateState((prev) => ({
-            ...prev,
-            claimedGiftDays: prev.claimedGiftDays.includes(day)
-              ? prev.claimedGiftDays
-              : [...prev.claimedGiftDays, day],
-          }))
-        }
-      />
-      <FeedbackModal
-        open={feedbackOpen}
-        onClose={() => setFeedbackOpen(false)}
       />
       <DataModal
         open={dataOpen}

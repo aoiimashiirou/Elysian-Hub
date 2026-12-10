@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  Compass,
+  Map,
   Calendar,
   Trophy,
   Sparkles,
@@ -9,8 +9,6 @@ import {
   ChevronRight,
   ChevronDown,
   Download,
-  MessageSquare,
-  Heart,
   X,
 } from 'lucide-react';
 import { CompassMark } from './CompassMark';
@@ -24,15 +22,14 @@ interface SidebarProps {
   onCloseMobile: () => void;
   recentPages: { title: string; route: string }[];
   onOpenData: () => void;
-  onOpenFeedback: () => void;
 }
 
 const NAV_GROUPS = [
   {
     id: 'base',
     label: 'Base camp',
-    icon: Compass,
-    badgeBg: 'bg-amber-400 text-[#130b1f]',
+    icon: Map,
+    badgeBg: 'bg-teal-400 text-[#06151c]',
     dotColor: '',
     items: [
       { label: 'Home', route: '/' },
@@ -43,8 +40,8 @@ const NAV_GROUPS = [
     id: 'events',
     label: 'Events & Servers',
     icon: Calendar,
-    badgeBg: 'bg-orange-500 text-[#130b1f]',
-    dotColor: 'bg-orange-400',
+    badgeBg: 'bg-sky-400 text-[#06151c]',
+    dotColor: 'bg-sky-400',
     items: [
       { label: 'Server Calendar', route: '/calendar' },
       { label: 'Before the Season Ends', route: '/season-end' },
@@ -68,14 +65,13 @@ const NAV_GROUPS = [
     id: 'planners',
     label: 'Planners',
     icon: Sparkles,
-    badgeBg: 'bg-lime-400 text-[#130b1f]',
-    dotColor: 'bg-lime-400',
+    badgeBg: 'bg-emerald-400 text-[#06151c]',
+    dotColor: 'bg-emerald-400',
     items: [
       { label: 'Levels & Pace (XP)', route: '/xp-calculator' },
-      { label: 'Boss Simulator', route: '/boss-simulator' },
-      { label: 'Arena Simulator', route: '/arena' },
       { label: 'Primostar Calculator', route: '/primostar-calculator' },
       { label: 'Primostar Planner', route: '/primostar-planner' },
+      { label: 'Dungeons & Challenges', route: '/dungeons' },
       { label: 'Treasure Hunt', route: '/treasure-hunt' },
       { label: 'Spending · Item Values', route: '/item-values' },
       { label: 'Spending · Top-Up Rewards', route: '/top-up-rewards' },
@@ -86,15 +82,14 @@ const NAV_GROUPS = [
     id: 'gamedata',
     label: 'Game Data',
     icon: BookOpen,
-    badgeBg: 'bg-purple-500 text-white',
-    dotColor: 'bg-purple-400',
+    badgeBg: 'bg-indigo-500 text-white',
+    dotColor: 'bg-indigo-400',
     items: [
       { label: 'Skills Compendium', route: '/skills' },
       { label: 'Companion Codex', route: '/companions' },
       { label: 'Relic Hub', route: '/relics' },
       { label: 'Fantomons', route: '/fantomons' },
-      { label: 'World Map', route: '/world-map' },
-      { label: 'Gear & Gems', route: '/gear' },
+      { label: 'Gems', route: '/gems' },
       { label: 'Cookbook', route: '/cookbook' },
     ],
   },
@@ -109,7 +104,6 @@ export function Sidebar({
   onCloseMobile,
   recentPages,
   onOpenData,
-  onOpenFeedback,
 }: SidebarProps) {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     base: false,
@@ -136,7 +130,7 @@ export function Sidebar({
   const content = (
     <aside
       aria-label="Primary sidebar"
-      className={`flex flex-col h-full bg-[#150e23]/95 backdrop-blur-xl border-r border-white/10 transition-[width] duration-200 ${
+      className={`flex flex-col h-full bg-[#0a101d]/95 backdrop-blur-xl border-r border-white/10 transition-[width] duration-200 ${
         collapsed ? 'w-[76px]' : 'w-[260px]'
       }`}
     >
@@ -148,17 +142,17 @@ export function Sidebar({
             e.preventDefault();
             handleLink('/', 'Base camp');
           }}
-          aria-label="Sword x Staff Compass home"
+          aria-label="Elysian Hub home"
           className="flex items-center gap-2.5 min-w-0 group"
         >
-          <CompassMark className="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:rotate-12" />
+          <CompassMark className="w-8 h-8 shrink-0 transition-transform duration-300 group-hover:scale-105" />
           {!collapsed && (
             <span className="flex flex-col leading-tight min-w-0">
-              <span className="text-[11px] font-medium text-purple-200/75 truncate">
+              <span className="text-[11px] font-medium text-sky-200/75 truncate">
                 Sword x Staff
               </span>
-              <span className="font-display text-[17px] font-bold tracking-tight text-amber-400 truncate">
-                Compass
+              <span className="font-display text-[17px] font-bold tracking-tight text-teal-300 truncate">
+                Elysian Hub
               </span>
             </span>
           )}
@@ -167,7 +161,7 @@ export function Sidebar({
           type="button"
           onClick={onToggleCollapse}
           aria-label={collapsed ? 'Expand the menu' : 'Fold the menu to icons'}
-          className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-full border border-white/10 bg-white/5 text-purple-200/70 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+          className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-full border border-white/10 bg-white/5 text-slate-300/75 hover:text-white hover:bg-white/10 transition-colors shrink-0"
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
@@ -175,7 +169,7 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close navigation menu"
-          className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 bg-white/5 text-purple-200 hover:text-white"
+          className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 bg-white/5 text-slate-200 hover:text-white"
         >
           <X className="w-4 h-4" />
         </button>
@@ -196,12 +190,12 @@ export function Sidebar({
               onCloseMobile();
             }
           }}
-          className={`w-full flex items-center gap-2.5 rounded-xl border border-amber-400/35 bg-amber-400/5 hover:bg-amber-400/12 text-amber-200 px-3 py-2 text-xs font-medium transition-colors ${
+          className={`w-full flex items-center gap-2.5 rounded-xl border border-teal-400/35 bg-teal-400/8 hover:bg-teal-400/15 text-teal-200 px-3 py-2 text-xs font-medium transition-colors ${
             collapsed ? 'justify-center px-0' : ''
           }`}
           title="What’s new"
         >
-          <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+          <Sparkles className="w-4 h-4 text-teal-300 shrink-0" />
           {!collapsed && <span className="whitespace-nowrap">What’s new</span>}
         </button>
       </div>
@@ -210,8 +204,8 @@ export function Sidebar({
       <nav aria-label="Pages" className="flex-1 overflow-y-auto px-3 py-1 space-y-1.5">
         {!collapsed && recentPages.length > 0 && (
           <div className="mb-3 pb-3 border-b border-white/8">
-            <p className="px-2 text-[11px] font-semibold text-purple-200/50">Your pages</p>
-            <p className="px-2 text-[10px] text-purple-300/35 mb-1.5">Opened lately</p>
+            <p className="px-2 text-[11px] font-semibold text-slate-400">Your pages</p>
+            <p className="px-2 text-[10px] text-slate-500 mb-1.5">Opened lately</p>
             <ul className="space-y-0.5">
               {recentPages.map((rp) => (
                 <li key={rp.route}>
@@ -220,8 +214,8 @@ export function Sidebar({
                     onClick={() => handleLink(rp.route, rp.title)}
                     className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between ${
                       currentRoute === rp.route
-                        ? 'bg-white/10 text-amber-300 font-medium'
-                        : 'text-purple-100/75 hover:bg-white/5 hover:text-white'
+                        ? 'bg-white/10 text-teal-300 font-medium'
+                        : 'text-slate-300 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     <span className="truncate">{rp.title}</span>
@@ -246,7 +240,7 @@ export function Sidebar({
                   className={`w-full flex items-center gap-2.5 px-2 py-2 rounded-xl text-left transition-colors ${
                     hasActive || isOpen
                       ? 'bg-white/8 text-white'
-                      : 'text-purple-100/85 hover:bg-white/5 hover:text-white'
+                      : 'text-slate-200 hover:bg-white/5 hover:text-white'
                   } ${collapsed ? 'justify-center' : ''}`}
                   title={group.label}
                 >
@@ -267,9 +261,9 @@ export function Sidebar({
                         />
                       )}
                       {isOpen ? (
-                        <ChevronDown className="w-3.5 h-3.5 text-purple-200/50 shrink-0" />
+                        <ChevronDown className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       ) : (
-                        <ChevronRight className="w-3.5 h-3.5 text-purple-200/50 shrink-0" />
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       )}
                     </>
                   )}
@@ -290,8 +284,8 @@ export function Sidebar({
                           }}
                           className={`block px-2.5 py-1.5 rounded-lg text-xs transition-colors whitespace-nowrap truncate ${
                             active
-                              ? 'bg-amber-400/15 text-amber-300 font-medium'
-                              : 'text-purple-200/70 hover:text-white hover:bg-white/5'
+                              ? 'bg-teal-400/15 text-teal-300 font-medium'
+                              : 'text-slate-300/80 hover:text-white hover:bg-white/5'
                           }`}
                         >
                           {item.label}
@@ -306,54 +300,26 @@ export function Sidebar({
         })}
       </nav>
 
-      {/* Bottom Utility Buttons */}
-      <div className="p-3 border-t border-white/8 space-y-2">
+      {/* Bottom Utility Button */}
+      <div className="p-3 border-t border-white/8">
         {!collapsed ? (
-          <>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={onOpenData}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-purple-100 transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" />
-                <span>Data</span>
-              </button>
-              <button
-                type="button"
-                onClick={onOpenFeedback}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-purple-100 transition-colors"
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>Feedback</span>
-              </button>
-            </div>
-            <button
-              type="button"
-              onClick={onOpenFeedback}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-[#140c21] font-semibold text-xs shadow-lg shadow-amber-500/15 transition-all"
-            >
-              <Heart className="w-3.5 h-3.5 fill-current" />
-              <span>Support the site</span>
-            </button>
-          </>
+          <button
+            type="button"
+            onClick={onOpenData}
+            className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Data</span>
+          </button>
         ) : (
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center">
             <button
               type="button"
               onClick={onOpenData}
               aria-label="Data"
-              className="w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 flex items-center justify-center text-purple-100"
+              className="w-10 h-10 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-200"
             >
               <Download className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={onOpenFeedback}
-              aria-label="Support the site"
-              className="w-10 h-10 rounded-xl bg-amber-400 hover:bg-amber-300 flex items-center justify-center text-[#140c21]"
-            >
-              <Heart className="w-4 h-4 fill-current" />
             </button>
           </div>
         )}

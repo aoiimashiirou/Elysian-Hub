@@ -84,8 +84,7 @@ export const SEASON_END_PHASES: SeasonEndPhase[] = [
         "impact": 3,
         "text": "Push your **Gameplay Rating** (see below): your best daily dungeon rating, Fantasia Ascent floor, Arena rank, Nexus ranking and map exploration all count. SSS needs **27,200** points and pays **80 Stellatie, 800 Rare Auroral Badges, 80 Bond Trinkets and 1,200 Fatum Sigils**.",
         "to": [
-          "/guides",
-          "/world-map"
+          "/guides"
         ]
       },
       {
@@ -157,16 +156,14 @@ export const SEASON_END_PHASES: SeasonEndPhase[] = [
         "id": "explore",
         "impact": 2,
         "text": "Reach **100% exploration** of the seasonal map. It is worth up to **3,000** Gameplay points, plus a bonus that gets smaller every day after the target day.",
-        "to": [
-          "/world-map"
-        ]
+        "to": []
       },
       {
         "id": "stones",
         "impact": 2,
         "text": "Pick the Mythic or better gear whose affixes you want to keep, and save **Divinecraft Stones**. Carrying lines into the next season costs **300** for one line, **1,200** for two, **3,200** for three and **8,000** for four.",
         "to": [
-          "/gear"
+          "/gems"
         ]
       },
       {
@@ -205,7 +202,7 @@ export const SEASON_END_PHASES: SeasonEndPhase[] = [
         "impact": 3,
         "text": "**Wear your best season gear** and keep it on. Your Gear Rating (D to SSS) is taken from the gear you wear when the season ends and gives up to **+5% HP, ATK, DEF and SPD** and **+2% DMG RES and DMG Boost**. Changes after that do not count.",
         "to": [
-          "/gear"
+          "/gems"
         ]
       },
       {
@@ -251,7 +248,7 @@ export const SEASON_END_PHASES: SeasonEndPhase[] = [
         ],
         "text": "Choose the pieces worth carrying **all four affix lines** (8,000 Divinecraft Stones each) and have the stones ready.",
         "to": [
-          "/gear"
+          "/gems"
         ]
       },
       {
@@ -283,7 +280,7 @@ export const SEASON_END_PHASES: SeasonEndPhase[] = [
         "impact": 2,
         "text": "**One day before**, stop claiming dungeon rewards and save **4** reward attempts (the most you can hold). The daily reset adds 2, so you start the new season with **6**.",
         "to": [
-          "/boss-simulator"
+          "/on-track"
         ]
       },
       {
@@ -379,7 +376,7 @@ export const SEASON_END_PHASES: SeasonEndPhase[] = [
         "impact": 2,
         "text": "**Recycle** your gems from the old season (they turn into Rolla) and move the affixes you kept onto your new gear.",
         "to": [
-          "/gear"
+          "/gems"
         ]
       },
       {
@@ -391,7 +388,7 @@ export const SEASON_END_PHASES: SeasonEndPhase[] = [
         ],
         "text": "Use your six banked **dungeon reward attempts**.",
         "to": [
-          "/boss-simulator"
+          "/on-track"
         ]
       },
       {

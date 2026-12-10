@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   Check,
-  Compass,
+  Signpost,
   BookOpen,
   Calendar,
   Coins,
@@ -89,25 +89,25 @@ export function SeasonEndPage({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-orange-300">Events &amp; Servers</p>
+          <p className="text-xs font-semibold text-sky-300">Events &amp; Servers</p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
             Before the Season Ends
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Step-by-step preparation checklist for the final two weeks, final 36 hours, and launch day of the next season—tailored to your spending tier.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-[#1a1229] px-5 py-3 flex items-center gap-4 shrink-0">
+        <div className="rounded-2xl border border-white/10 bg-[#0f172a] px-5 py-3 flex items-center gap-4 shrink-0">
           <div>
-            <div className="text-[11px] text-purple-200/60">Checklist progress</div>
-            <div className="font-display text-xl font-extrabold text-amber-300 tabular-nums">
+            <div className="text-[11px] text-slate-400">Checklist progress</div>
+            <div className="font-display text-xl font-extrabold text-teal-300 tabular-nums">
               {completedVisibleCount} / {visibleStepsCount} done
             </div>
           </div>
           {serverInfo && (
             <div className="pl-4 border-l border-white/10">
-              <div className="text-[11px] text-purple-200/60">Your server</div>
+              <div className="text-[11px] text-slate-400">Your server</div>
               <div className="text-sm font-bold text-white">Day {serverInfo.day}</div>
             </div>
           )}
@@ -115,10 +115,10 @@ export function SeasonEndPage({
       </div>
 
       {/* Playstyle Selector */}
-      <section className="rounded-3xl border border-white/10 bg-[#1a1229] p-5 space-y-3">
+      <section className="rounded-3xl border border-white/10 bg-[#0f172a] p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-white">Your playstyle</h2>
-          <span className="text-xs text-purple-200/65">Filters advice &amp; highlights your Primostar targets</span>
+          <span className="text-xs text-slate-400">Filters advice &amp; highlights your Primostar targets</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {PLAY_TIERS.map((tier) => {
@@ -131,8 +131,8 @@ export function SeasonEndPage({
                 onClick={() => onSetPlayTier(tier.id)}
                 className={`rounded-2xl border px-4 py-3 text-left transition-all ${
                   active
-                    ? 'border-amber-400 bg-amber-400/15 text-white shadow-lg'
-                    : 'border-white/10 bg-[#120c1d] text-purple-200/75 hover:border-white/25 hover:text-white'
+                    ? 'border-teal-400 bg-teal-400/15 text-white shadow-lg'
+                    : 'border-white/10 bg-[#080d18] text-slate-300 hover:border-white/25 hover:text-white'
                 }`}
               >
                 <div className="font-display text-sm font-bold">{tier.name}</div>
@@ -161,14 +161,14 @@ export function SeasonEndPage({
             <section
               key={phase.id}
               aria-label={phase.title}
-              className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4"
+              className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/8 pb-3">
                 <div>
                   <h2 className="font-display text-xl font-bold text-white">{phase.title}</h2>
-                  <p className="text-xs text-amber-300/85 mt-0.5">{phase.when}</p>
+                  <p className="text-xs text-teal-300/85 mt-0.5">{phase.when}</p>
                 </div>
-                <span className="text-xs font-mono-tabular text-purple-200/60">
+                <span className="text-xs font-mono-tabular text-slate-400">
                   {phaseSteps.filter((s) => ticks.includes(s.id)).length} / {phaseSteps.length}
                 </span>
               </div>
@@ -183,7 +183,7 @@ export function SeasonEndPage({
                       className={`rounded-2xl border p-4 flex items-start gap-3.5 transition-colors ${
                         checked
                           ? 'border-emerald-400/35 bg-emerald-500/10'
-                          : 'border-white/8 bg-[#120c1d]'
+                          : 'border-white/8 bg-[#080d18]'
                       }`}
                     >
                       <button
@@ -194,13 +194,13 @@ export function SeasonEndPage({
                         className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
                           checked
                             ? 'bg-emerald-400 border-emerald-400 text-[#0c2015]'
-                            : 'border-white/25 text-transparent hover:border-amber-400'
+                            : 'border-white/25 text-transparent hover:border-teal-400'
                         }`}
                       >
                         <Check className="w-3.5 h-3.5" />
                       </button>
                       <div className="flex-1 space-y-2">
-                        <p className={`text-xs sm:text-sm leading-relaxed ${checked ? 'text-purple-200/65 line-through' : 'text-purple-100/85'}`}>
+                        <p className={`text-xs sm:text-sm leading-relaxed ${checked ? 'text-slate-400 line-through' : 'text-slate-200/90'}`}>
                           {renderFormattedText(cleanText)}
                         </p>
                         {step.to && step.to.length > 0 && (
@@ -210,7 +210,7 @@ export function SeasonEndPage({
                                 key={link}
                                 type="button"
                                 onClick={() => onNavigate(link)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] hover:border-amber-400/40 px-2.5 py-1 text-[11px] font-semibold text-amber-300"
+                                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] hover:border-teal-400/40 px-2.5 py-1 text-[11px] font-semibold text-teal-300"
                               >
                                 <span>Open {link.replace('/', '')}</span>
                                 <ArrowRight className="w-3 h-3" />
@@ -229,18 +229,18 @@ export function SeasonEndPage({
       </div>
 
       {/* Primostar Goals Table S1-S5 */}
-      <section className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4">
+      <section className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-xl font-bold text-white">Primostar Goals by Season</h2>
-            <p className="text-xs text-purple-200/70">
+            <p className="text-xs text-slate-300/80">
               Every <strong>{PTS_PER_PRIMOSTAR} Season Level points</strong> convert into 1 Primostar at season end.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigate('/primostar-calculator', 'Primostar Calculator')}
-            className="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-3.5 py-2 text-xs font-bold"
+            className="rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-3.5 py-2 text-xs font-bold"
           >
             Calculate your Primostars →
           </button>
@@ -248,12 +248,12 @@ export function SeasonEndPage({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {PRIMOSTAR_GOALS.map((s) => (
-            <div key={s.season} className="rounded-2xl border border-white/10 bg-[#120c1d] p-4 space-y-2.5">
+            <div key={s.season} className="rounded-2xl border border-white/10 bg-[#080d18] p-4 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="font-display text-sm font-bold text-white">
                   S{s.season} · {s.name}
                 </span>
-                <span className="text-[11px] font-mono-tabular text-purple-200/60">
+                <span className="text-[11px] font-mono-tabular text-slate-400">
                   Cap Lv.{SEASON_CAP_LEVELS[s.season - 1]} / +{SEASON_CAP_RELICS[s.season - 1]}
                 </span>
               </div>
@@ -265,8 +265,8 @@ export function SeasonEndPage({
                       key={`${s.season}-${stars}`}
                       className={`flex items-center justify-between rounded-xl px-2.5 py-1.5 text-xs ${
                         mine
-                          ? 'bg-amber-400/15 border border-amber-400/35 text-amber-200 font-semibold'
-                          : 'bg-white/[0.02] text-purple-200/70'
+                          ? 'bg-teal-400/15 border border-teal-400/35 text-teal-200 font-semibold'
+                          : 'bg-white/[0.02] text-slate-300/80'
                       }`}
                     >
                       <span>{label}</span>
@@ -282,16 +282,16 @@ export function SeasonEndPage({
 
       {/* Gear Rating, Gameplay Rating & Point Values */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4">
+        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4">
           <h2 className="font-display text-lg font-bold text-white">Gear Rating Thresholds</h2>
           <div className="space-y-2">
             {GEAR_RATING_GRADES.map(([grade, pts, bonus]) => (
               <div
                 key={grade}
-                className="rounded-xl border border-white/8 bg-[#120c1d] px-3.5 py-2.5 flex items-center justify-between text-xs"
+                className="rounded-xl border border-white/8 bg-[#080d18] px-3.5 py-2.5 flex items-center justify-between text-xs"
               >
-                <span className="font-display font-bold text-amber-300">{grade} Rating</span>
-                <span className="font-mono-tabular text-purple-200/75">{pts.toLocaleString()} pts</span>
+                <span className="font-display font-bold text-teal-300">{grade} Rating</span>
+                <span className="font-mono-tabular text-slate-300">{pts.toLocaleString()} pts</span>
                 <span className="text-emerald-300 font-semibold">{bonus}</span>
               </div>
             ))}
@@ -301,19 +301,19 @@ export function SeasonEndPage({
           <div className="space-y-1.5">
             {SEASON_POINT_SOURCES.map(([label, pts]) => (
               <div key={label} className="flex justify-between text-xs py-1 border-b border-white/6">
-                <span className="text-purple-100/80">{label}</span>
-                <span className="font-mono-tabular font-bold text-amber-300">+{pts} pts / lv</span>
+                <span className="text-slate-300">{label}</span>
+                <span className="font-mono-tabular font-bold text-teal-300">+{pts} pts / lv</span>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4">
+        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4">
           <h2 className="font-display text-lg font-bold text-white">Gameplay Rating Rewards &amp; Sources</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
               <thead>
-                <tr className="border-b border-white/10 text-purple-200/65">
+                <tr className="border-b border-white/10 text-slate-400">
                   <th className="py-2 pr-3">Grade</th>
                   <th className="py-2 pr-3">Points</th>
                   {GAMEPLAY_REWARD_LABELS.map((lbl) => (
@@ -324,12 +324,12 @@ export function SeasonEndPage({
               <tbody className="divide-y divide-white/6 font-mono-tabular">
                 {GAMEPLAY_RATING_ROWS.map((row) => (
                   <tr key={String(row[0])}>
-                    <td className="py-2 pr-3 font-display font-bold text-amber-300">{row[0]}</td>
+                    <td className="py-2 pr-3 font-display font-bold text-teal-300">{row[0]}</td>
                     <td className="py-2 pr-3 text-white">{Number(row[1]).toLocaleString()}</td>
-                    <td className="py-2 pr-3 text-purple-100/85">{row[2]}</td>
-                    <td className="py-2 pr-3 text-purple-100/85">{row[3]}</td>
-                    <td className="py-2 pr-3 text-purple-100/85">{row[4]}</td>
-                    <td className="py-2 pr-3 text-purple-100/85">{row[5]}</td>
+                    <td className="py-2 pr-3 text-slate-200/90">{row[2]}</td>
+                    <td className="py-2 pr-3 text-slate-200/90">{row[3]}</td>
+                    <td className="py-2 pr-3 text-slate-200/90">{row[4]}</td>
+                    <td className="py-2 pr-3 text-slate-200/90">{row[5]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -337,11 +337,11 @@ export function SeasonEndPage({
           </div>
 
           <div className="pt-2 space-y-1.5">
-            <p className="text-xs font-semibold text-purple-200/75">Point sources</p>
+            <p className="text-xs font-semibold text-slate-300">Point sources</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {GAMEPLAY_POINT_SOURCES.map(([label, maxPts]) => (
-                <div key={label} className="rounded-xl border border-white/8 bg-[#120c1d] px-3 py-2 flex items-center justify-between text-xs">
-                  <span className="text-purple-100/80">{label}</span>
+                <div key={label} className="rounded-xl border border-white/8 bg-[#080d18] px-3 py-2 flex items-center justify-between text-xs">
+                  <span className="text-slate-300">{label}</span>
                   <span className="font-mono-tabular font-bold text-emerald-300">up to {maxPts.toLocaleString()}</span>
                 </div>
               ))}
@@ -352,13 +352,13 @@ export function SeasonEndPage({
 
       {/* Next Season Timeline + Resets vs Keeps */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-3">
+        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-3">
           <h2 className="font-display text-lg font-bold text-white">Next Season Timeline (Days 1–84)</h2>
           <div className="space-y-2">
             {NEXT_SEASON_TIMELINE.map(([day, desc]) => (
-              <div key={day} className="rounded-xl border border-white/8 bg-[#120c1d] px-3.5 py-2.5 flex items-start gap-3 text-xs">
-                <span className="font-mono-tabular font-bold text-amber-300 shrink-0 w-12">Day {day}</span>
-                <span className="text-purple-100/85 leading-relaxed">{desc}</span>
+              <div key={day} className="rounded-xl border border-white/8 bg-[#080d18] px-3.5 py-2.5 flex items-start gap-3 text-xs">
+                <span className="font-mono-tabular font-bold text-teal-300 shrink-0 w-12">Day {day}</span>
+                <span className="text-slate-200/90 leading-relaxed">{desc}</span>
               </div>
             ))}
           </div>
@@ -370,7 +370,7 @@ export function SeasonEndPage({
               <RotateCcw className="w-4 h-4" />
               <span>What resets</span>
             </h2>
-            <ul className="space-y-2 text-xs text-purple-100/80 list-disc pl-4 leading-relaxed">
+            <ul className="space-y-2 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
               {SEASON_RESETS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -382,7 +382,7 @@ export function SeasonEndPage({
               <Sparkles className="w-4 h-4" />
               <span>What you keep</span>
             </h2>
-            <ul className="space-y-2 text-xs text-purple-100/80 list-disc pl-4 leading-relaxed">
+            <ul className="space-y-2 text-xs text-slate-300 list-disc pl-4 leading-relaxed">
               {SEASON_KEEPS.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -395,7 +395,7 @@ export function SeasonEndPage({
 }
 
 const GUIDE_GROUP_ICON_MAP = {
-  compass: Compass,
+  compass: Signpost,
   swords: Swords,
   calendar: Calendar,
   coins: Coins,
@@ -428,39 +428,39 @@ export function GuidesPage({
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-orange-300">Events &amp; Servers</p>
+          <p className="text-xs font-semibold text-sky-300">Events &amp; Servers</p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
-            <BookOpen className="w-7 h-7 text-amber-400" />
+            <BookOpen className="w-7 h-7 text-teal-400" />
             <span>Guides</span>
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Every core system explained clearly: progression, seasons, skills, Fantomons, relics, gems, companions, and daily spending.
           </p>
         </div>
 
         <div className="relative w-full md:w-72">
-          <Search className="w-4 h-4 text-purple-200/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             aria-label="Filter guides"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter topics or keywords…"
-            className="w-full rounded-xl border border-white/15 bg-[#100a1b] pl-10 pr-4 py-2 text-xs text-white placeholder:text-purple-200/45 focus:outline-none focus:border-amber-400"
+            className="w-full rounded-xl border border-white/15 bg-[#080d18] pl-10 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sticky Left Topic-Group Nav */}
-        <aside className="lg:col-span-3 lg:sticky lg:top-20 rounded-3xl border border-white/10 bg-[#1a1229] p-4 space-y-2">
+        <aside className="lg:col-span-3 lg:sticky lg:top-20 rounded-3xl border border-white/10 bg-[#0f172a] p-4 space-y-2">
           <button
             type="button"
             onClick={() => setActiveGroup('all')}
             className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center justify-between ${
               activeGroup === 'all'
-                ? 'bg-amber-400 text-[#130b1f]'
-                : 'text-purple-200/80 hover:bg-white/5 hover:text-white'
+                ? 'bg-teal-400 text-[#06151c]'
+                : 'text-slate-300 hover:bg-white/5 hover:text-white'
             }`}
           >
             <span>All topics</span>
@@ -468,7 +468,7 @@ export function GuidesPage({
           </button>
 
           {GUIDE_GROUPS.map((grp) => {
-            const Icon = GUIDE_GROUP_ICON_MAP[grp.icon as keyof typeof GUIDE_GROUP_ICON_MAP] ?? Compass;
+            const Icon = GUIDE_GROUP_ICON_MAP[grp.icon as keyof typeof GUIDE_GROUP_ICON_MAP] ?? Signpost;
             const active = activeGroup === grp.id;
             return (
               <button
@@ -477,8 +477,8 @@ export function GuidesPage({
                 onClick={() => setActiveGroup(grp.id)}
                 className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2.5 ${
                   active
-                    ? 'bg-orange-400/20 border border-orange-400/40 text-amber-200'
-                    : 'text-purple-200/75 hover:bg-white/5 hover:text-white'
+                    ? 'bg-sky-400/15 border border-sky-400/40 text-sky-200'
+                    : 'text-slate-300 hover:bg-white/5 hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -492,17 +492,17 @@ export function GuidesPage({
         {/* Topic Cards */}
         <div className="lg:col-span-9 space-y-4">
           {filteredTopics.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-white/15 bg-[#1a1229]/60 p-10 text-center text-sm text-purple-200/70">
+            <div className="rounded-3xl border border-dashed border-white/15 bg-[#0f172a]/60 p-10 text-center text-sm text-slate-400">
               No guide topics match "{query}".
             </div>
           ) : (
             filteredTopics.map((topic) => (
               <article
                 key={topic.id}
-                className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4"
+                className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4"
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-2xl border border-white/10 bg-[#120c1d] flex items-center justify-center text-lg shrink-0">
+                  <span className="w-10 h-10 rounded-2xl border border-white/10 bg-[#080d18] flex items-center justify-center text-lg shrink-0">
                     {topic.icon}
                   </span>
                   <h2 className="font-display text-lg sm:text-xl font-bold text-white">
@@ -510,10 +510,10 @@ export function GuidesPage({
                   </h2>
                 </div>
 
-                <ul className="space-y-2 text-xs sm:text-sm text-purple-100/80 leading-relaxed pl-1">
+                <ul className="space-y-2 text-xs sm:text-sm text-slate-200/90 leading-relaxed pl-1">
                   {topic.points.map((pt, i) => (
                     <li key={i} className="flex items-start gap-2.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" aria-hidden="true" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0 mt-2" aria-hidden="true" />
                       <span>{renderFormattedText(pt)}</span>
                     </li>
                   ))}
@@ -526,7 +526,7 @@ export function GuidesPage({
                         key={route}
                         type="button"
                         onClick={() => onNavigate(route)}
-                        className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] hover:border-amber-400/40 px-3 py-1.5 text-xs font-semibold text-amber-300 transition-colors"
+                        className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] hover:border-teal-400/40 px-3 py-1.5 text-xs font-semibold text-teal-300 transition-colors"
                       >
                         <span>Open {route.replace('/', '')}</span>
                         <ArrowRight className="w-3 h-3" />

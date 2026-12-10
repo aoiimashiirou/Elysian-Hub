@@ -1,19 +1,11 @@
 import { useState } from 'react';
 import {
   Heart,
-  Check,
-  MapPin,
-  Sparkles,
-  BookOpen,
-  Gem,
-  Utensils,
-  Calculator,
   Trophy,
+  Table as TableIcon,
+  LayoutGrid,
+  Search,
 } from 'lucide-react';
-import {
-  RELICS,
-  WORLD_MAP_PINS,
-} from '../data/gameData';
 import {
   COMPANIONS,
   COMPANION_STAT_GROUPS,
@@ -21,49 +13,64 @@ import {
   CompanionOrigin,
   CompanionClass,
   CompanionGiftCategory,
+  CompanionEntry,
 } from '../data/companionsData';
 import { FANTOMONS, FantomonRarity, FantomonRole } from '../data/fantomonsData';
 import { CompassUserState } from '../utils/storage';
 import { TIER_GRADES, TierGrade, computeCommunityTier } from '../utils/tierVoting';
 
-const GROUP_ACCENT: Record<CompanionStatBoost, { headerBg: string; border: string; pill: string }> = {
+const GROUP_ACCENT: Record<
+  CompanionStatBoost,
+  {
+    headerBg: string;
+    border: string;
+    pill: string;
+    textAccent: string;
+  }
+> = {
   'Crit Rate + DMG Boost': {
-    headerBg: 'bg-rose-500/20 border-rose-400/35 text-rose-200',
-    border: 'border-rose-400/20',
-    pill: 'bg-rose-500 text-white',
+    headerBg: 'bg-[#d35454] text-white border-[#f87171]/50',
+    border: 'border-[#f87171]/35',
+    pill: 'bg-[#d35454] text-white',
+    textAccent: 'text-rose-300',
   },
   'Accuracy + DMG Boost': {
-    headerBg: 'bg-sky-500/20 border-sky-400/35 text-sky-200',
-    border: 'border-sky-400/20',
-    pill: 'bg-sky-500 text-white',
+    headerBg: 'bg-[#3b82f6] text-white border-[#60a5fa]/50',
+    border: 'border-[#60a5fa]/35',
+    pill: 'bg-[#3b82f6] text-white',
+    textAccent: 'text-sky-300',
   },
   'Block + DMG Res': {
-    headerBg: 'bg-amber-500/20 border-amber-400/35 text-amber-200',
-    border: 'border-amber-400/20',
-    pill: 'bg-amber-400 text-[#130b1f]',
+    headerBg: 'bg-[#ea580c] text-white border-[#fb923c]/50',
+    border: 'border-[#fb923c]/35',
+    pill: 'bg-[#ea580c] text-white',
+    textAccent: 'text-amber-300',
   },
   'Healing Boost + Crit Res + DMG Res': {
-    headerBg: 'bg-emerald-500/20 border-emerald-400/35 text-emerald-200',
-    border: 'border-emerald-400/20',
-    pill: 'bg-emerald-400 text-[#0c2015]',
+    headerBg: 'bg-[#16a34a] text-white border-[#4ade80]/50',
+    border: 'border-[#4ade80]/35',
+    pill: 'bg-[#16a34a] text-white',
+    textAccent: 'text-emerald-300',
   },
   'Crit Res + DMG Res': {
-    headerBg: 'bg-purple-500/20 border-purple-400/35 text-purple-200',
-    border: 'border-purple-400/20',
-    pill: 'bg-purple-500 text-white',
+    headerBg: 'bg-[#7c3aed] text-white border-[#a78bfa]/50',
+    border: 'border-[#a78bfa]/35',
+    pill: 'bg-[#7c3aed] text-white',
+    textAccent: 'text-purple-300',
   },
   Gods: {
-    headerBg: 'bg-slate-700/60 border-amber-400/40 text-amber-200',
-    border: 'border-amber-400/25',
-    pill: 'bg-amber-400 text-[#130b1f]',
+    headerBg: 'bg-[#111827] text-amber-300 border-amber-400/50 shadow-inner',
+    border: 'border-amber-400/35',
+    pill: 'bg-amber-400 text-black',
+    textAccent: 'text-amber-300',
   },
 };
 
 const GIFT_BADGE: Record<CompanionGiftCategory, string> = {
-  Flower: 'bg-fuchsia-500/18 text-fuchsia-200 border-fuchsia-400/30',
-  Commodity: 'bg-amber-400/15 text-amber-200 border-amber-400/30',
-  Book: 'bg-sky-500/18 text-sky-200 border-sky-400/30',
-  Valuables: 'bg-orange-500/20 text-orange-200 border-orange-400/35',
+  Flower: 'bg-[#d8b4fe]/25 text-[#f3e8ff] border-[#c084fc]/50',
+  Commodity: 'bg-[#fef08a]/25 text-[#fef9c3] border-[#fde047]/50',
+  Book: 'bg-[#7dd3fc]/25 text-[#e0f2fe] border-[#38bdf8]/50',
+  Valuables: 'bg-[#fed7aa]/35 text-[#ffedd5] border-[#fb923c]/60',
 };
 
 export function CompanionsPage() {
@@ -71,6 +78,7 @@ export function CompanionsPage() {
   const [selectedOrigin, setSelectedOrigin] = useState<'All' | CompanionOrigin>('All');
   const [selectedClass, setSelectedClass] = useState<'All' | CompanionClass>('All');
   const [query, setQuery] = useState('');
+  const [viewMode, setViewMode] = useState<'sheet' | 'cards'>('sheet');
 
   const filtered = COMPANIONS.filter((c) => {
     if (selectedGroup !== 'All' && c.statBoost !== selectedGroup) return false;
@@ -94,60 +102,109 @@ export function CompanionsPage() {
     selectedGroup === 'All' ? COMPANION_STAT_GROUPS : [selectedGroup];
 
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      {/* Header & Controls */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-purple-300">Game Data</p>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-teal-300">Game Data</span>
+            <span className="text-xs text-slate-500">•</span>
+            <span className="text-xs font-semibold text-emerald-400">50 Companions</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
             Companion Codex
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
-            All {COMPANIONS.length} companions grouped by stat bonus category, origin (in-game NPC or collaboration), class line, and preferred gift type.
+          <p className="text-sm text-slate-300/80 max-w-2xl">
+            Complete database of all 50 companions, strictly categorized by Stat Boost bonus, Origin (NPC or Collaboration), Class, and Favorite Gift category.
           </p>
         </div>
-        <input
-          type="text"
-          aria-label="Search companions"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search companion, gift, or class…"
-          className="rounded-xl border border-white/12 bg-[#100a1b] px-4 py-2 text-xs text-white placeholder:text-purple-200/45 focus:outline-none focus:border-amber-400"
-        />
+
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 w-full md:w-auto">
+          {/* View Mode Toggle */}
+          <div className="inline-flex rounded-xl border border-white/12 bg-[#080d18] p-1 shrink-0">
+            <button
+              type="button"
+              onClick={() => setViewMode('sheet')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                viewMode === 'sheet'
+                  ? 'bg-teal-400 text-[#06151c] shadow-sm'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <TableIcon className="w-3.5 h-3.5" />
+              Sheet View
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('cards')}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                viewMode === 'cards'
+                  ? 'bg-teal-400 text-[#06151c] shadow-sm'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              Cards View
+            </button>
+          </div>
+
+          <div className="relative flex-1 min-w-[200px] sm:flex-none">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <input
+              type="text"
+              aria-label="Search companions"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search companion, gift, class…"
+              className="rounded-xl border border-white/12 bg-[#080d18] pl-9 pr-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400 w-full sm:w-64"
+            />
+          </div>
+        </div>
       </div>
 
-      {/* Stat Boost Group Filter */}
-      <div className="space-y-3">
-        <div className="flex flex-wrap gap-1.5">
+      {/* Filter Bar */}
+      <div className="space-y-3 bg-[#0f172a]/90 p-4 rounded-2xl border border-white/10">
+        {/* Stat Boost Group Filter */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">
+            Group:
+          </span>
           <button
             type="button"
             onClick={() => setSelectedGroup('All')}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
+            className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
               selectedGroup === 'All'
-                ? 'bg-lime-400 text-[#0d1c0a]'
-                : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
+                ? 'bg-teal-400 text-[#06151c]'
+                : 'border border-white/10 bg-[#080d18] text-slate-300 hover:text-white'
             }`}
           >
             All ({COMPANIONS.length})
           </button>
-          {COMPANION_STAT_GROUPS.map((grp) => (
-            <button
-              key={grp}
-              type="button"
-              onClick={() => setSelectedGroup(grp)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
-                selectedGroup === grp
-                  ? GROUP_ACCENT[grp].pill
-                  : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
-              }`}
-            >
-              {grp}
-            </button>
-          ))}
+          {COMPANION_STAT_GROUPS.map((grp) => {
+            const count = COMPANIONS.filter((c) => c.statBoost === grp).length;
+            return (
+              <button
+                key={grp}
+                type="button"
+                onClick={() => setSelectedGroup(grp)}
+                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
+                  selectedGroup === grp
+                    ? GROUP_ACCENT[grp]?.pill ?? 'bg-teal-400 text-[#06151c]'
+                    : 'border border-white/10 bg-[#080d18] text-slate-300 hover:text-white'
+                }`}
+              >
+                {grp} ({count})
+              </button>
+            );
+          })}
         </div>
 
         {/* Secondary filters: Origin & Class */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/8">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">
+              Origin:
+            </span>
             {(['All', 'NPC from in-game', 'Collaborations'] as const).map((orig) => (
               <button
                 key={orig}
@@ -155,8 +212,8 @@ export function CompanionsPage() {
                 onClick={() => setSelectedOrigin(orig)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
                   selectedOrigin === orig
-                    ? 'border-amber-400 bg-amber-400/15 text-amber-200 font-semibold'
-                    : 'border-white/10 bg-white/[0.03] text-purple-200/70 hover:text-white'
+                    ? 'border-teal-400 bg-teal-400/15 text-teal-200 font-semibold'
+                    : 'border-white/10 bg-white/[0.03] text-slate-300 hover:text-white'
                 }`}
               >
                 {orig}
@@ -164,7 +221,10 @@ export function CompanionsPage() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1.5">
+              Class:
+            </span>
             {(['All', 'Duelist', 'Sorcerer', 'Knight', 'Sage'] as const).map((cls) => (
               <button
                 key={cls}
@@ -172,8 +232,8 @@ export function CompanionsPage() {
                 onClick={() => setSelectedClass(cls)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium border transition-colors ${
                   selectedClass === cls
-                    ? 'border-purple-400 bg-purple-500/20 text-white font-semibold'
-                    : 'border-white/10 bg-white/[0.03] text-purple-200/70 hover:text-white'
+                    ? 'border-sky-400 bg-sky-500/20 text-white font-semibold'
+                    : 'border-white/10 bg-white/[0.03] text-slate-300 hover:text-white'
                 }`}
               >
                 {cls}
@@ -183,31 +243,114 @@ export function CompanionsPage() {
         </div>
       </div>
 
-      {/* Grouped Companion Sections matching Reference Sheet */}
+      {/* Main Content Area */}
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-white/15 bg-[#1a1229]/60 p-10 text-center text-sm text-purple-200/70">
-          No companions match the current filters.
+        <div className="rounded-3xl border border-dashed border-white/15 bg-[#0f172a]/70 p-12 text-center text-sm text-slate-400 space-y-2">
+          <p className="text-base font-semibold text-white">No companions found</p>
+          <p className="text-xs text-slate-400">Try clearing the search query or adjusting the filters.</p>
+        </div>
+      ) : viewMode === 'sheet' ? (
+        /* =========================================================================
+           SHEET MATRIX VIEW (Faithful to the reference spreadsheet)
+           ========================================================================= */
+        <div className="rounded-3xl border border-white/15 bg-[#070b14] overflow-hidden shadow-2xl">
+          <div className="overflow-x-auto pb-4">
+            <div className="inline-flex min-w-full p-4 gap-4 items-start">
+              {groupsToRender.map((grp) => {
+                const grpItems = filtered.filter((c) => c.statBoost === grp);
+                if (grpItems.length === 0) return null;
+                const npcItems = grpItems.filter((c) => c.origin === 'NPC from in-game');
+                const collabItems = grpItems.filter((c) => c.origin === 'Collaborations');
+                const theme = GROUP_ACCENT[grp];
+                const hasCollab = collabItems.length > 0;
+
+                return (
+                  <div
+                    key={grp}
+                    className={`rounded-2xl border ${theme.border} bg-[#0f172a] overflow-hidden shrink-0 flex flex-col ${
+                      hasCollab ? 'w-[420px] sm:w-[460px]' : 'w-[230px] sm:w-[250px]'
+                    }`}
+                  >
+                    {/* Header Banner */}
+                    <div className={`px-4 py-3 text-center border-b font-display text-xs sm:text-sm font-black tracking-wider uppercase ${theme.headerBg}`}>
+                      {grp}
+                    </div>
+
+                    {/* Subheaders */}
+                    <div className="grid grid-cols-12 border-b border-white/10 text-[10px] font-black uppercase tracking-wider text-center">
+                      <div
+                        className={`${
+                          hasCollab ? 'col-span-6 border-r border-white/10' : 'col-span-12'
+                        } py-2 bg-white/[0.04] text-slate-300`}
+                      >
+                        NPC from in-game ({npcItems.length})
+                      </div>
+                      {hasCollab && (
+                        <div className="col-span-6 py-2 bg-teal-400/10 text-teal-200">
+                          Collaborations ({collabItems.length})
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Companion Rows Grid */}
+                    <div className="p-2.5">
+                      {hasCollab ? (
+                        <div className="grid grid-cols-2 gap-2.5 items-start">
+                          {/* NPC Column */}
+                          <div className="space-y-2">
+                            {npcItems.map((c) => (
+                              <CompanionSheetCell key={c.id} companion={c} />
+                            ))}
+                          </div>
+                          {/* Collab Column */}
+                          <div className="space-y-2">
+                            {collabItems.map((c) => (
+                              <CompanionSheetCell key={c.id} companion={c} isCollab />
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-2">
+                          {npcItems.map((c) => (
+                            <CompanionSheetCell key={c.id} companion={c} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       ) : (
+        /* =========================================================================
+           CARDS VIEW
+           ========================================================================= */
         <div className="space-y-6">
           {groupsToRender.map((grp) => {
             const grpItems = filtered.filter((c) => c.statBoost === grp);
             if (grpItems.length === 0) return null;
             const npcItems = grpItems.filter((c) => c.origin === 'NPC from in-game');
             const collabItems = grpItems.filter((c) => c.origin === 'Collaborations');
-            const theme = GROUP_ACCENT[grp];
+            const theme = GROUP_ACCENT[grp] ?? {
+              headerBg: 'bg-teal-500/20 border-teal-400/35 text-teal-200',
+              border: 'border-teal-400/20',
+              pill: 'bg-teal-400 text-[#06151c]',
+              textAccent: 'text-teal-300',
+            };
 
             return (
               <section
                 key={grp}
                 aria-label={grp}
-                className={`rounded-3xl border bg-[#1a1229] overflow-hidden ${theme.border}`}
+                className={`rounded-3xl border bg-[#0f172a] overflow-hidden ${theme.border}`}
               >
                 <div className={`px-5 py-3.5 border-b flex items-center justify-between gap-3 ${theme.headerBg}`}>
                   <h2 className="font-display text-base sm:text-lg font-extrabold tracking-tight">
                     {grp}
                   </h2>
-                  <span className="text-xs font-bold opacity-85 tabular-nums">
+                  <span className="text-xs font-bold opacity-90 tabular-nums">
                     {grpItems.length} companions
                   </span>
                 </div>
@@ -216,41 +359,12 @@ export function CompanionsPage() {
                   {/* NPC FROM IN-GAME */}
                   {npcItems.length > 0 && (
                     <div className={collabItems.length > 0 ? 'lg:col-span-7 space-y-3' : 'lg:col-span-12 space-y-3'}>
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-purple-200/60">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                         NPC from in-game ({npcItems.length})
                       </p>
                       <div className={`grid grid-cols-1 ${collabItems.length > 0 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'} gap-2.5`}>
                         {npcItems.map((c) => (
-                          <div
-                            key={c.id}
-                            className="rounded-2xl border border-white/10 bg-[#120c1d] p-3 flex items-center gap-3"
-                          >
-                            {c.portrait ? (
-                              <img
-                                src={c.portrait}
-                                alt={c.name}
-                                className="w-12 h-12 rounded-xl object-cover bg-[#1a1229] border border-white/10 shrink-0"
-                              />
-                            ) : (
-                              <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-dashed border-white/15 flex items-center justify-center font-display text-sm font-bold text-purple-200/70 shrink-0">
-                                {c.name.slice(0, 2).toUpperCase()}
-                              </div>
-                            )}
-                            <div className="min-w-0 flex-1 space-y-1">
-                              <div className="font-display text-sm font-bold text-white truncate">
-                                {c.name}
-                              </div>
-                              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                                <span className="text-purple-200/75 font-medium">{c.companionClass}</span>
-                                <span
-                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold ${GIFT_BADGE[c.favoriteGift]}`}
-                                >
-                                  <Heart className="w-2.5 h-2.5" />
-                                  {c.favoriteGift}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
+                          <CompanionCard key={c.id} companion={c} />
                         ))}
                       </div>
                     </div>
@@ -259,41 +373,12 @@ export function CompanionsPage() {
                   {/* COLLABORATIONS */}
                   {collabItems.length > 0 && (
                     <div className={npcItems.length > 0 ? 'lg:col-span-5 space-y-3' : 'lg:col-span-12 space-y-3'}>
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-amber-300/80">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-teal-300/80">
                         Collaborations ({collabItems.length})
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
                         {collabItems.map((c) => (
-                          <div
-                            key={c.id}
-                            className="rounded-2xl border border-amber-400/20 bg-[#120c1d] p-3 flex items-center gap-3"
-                          >
-                            {c.portrait ? (
-                              <img
-                                src={c.portrait}
-                                alt={c.name}
-                                className="w-12 h-12 rounded-xl object-cover bg-[#1a1229] border border-amber-400/25 shrink-0"
-                              />
-                            ) : (
-                              <div className="w-12 h-12 rounded-xl bg-amber-400/8 border border-dashed border-amber-400/25 flex items-center justify-center font-display text-sm font-bold text-amber-200/75 shrink-0">
-                                {c.name.slice(0, 2).toUpperCase()}
-                              </div>
-                            )}
-                            <div className="min-w-0 flex-1 space-y-1">
-                              <div className="font-display text-sm font-bold text-white truncate">
-                                {c.name}
-                              </div>
-                              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-                                <span className="text-purple-200/75 font-medium">{c.companionClass}</span>
-                                <span
-                                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold ${GIFT_BADGE[c.favoriteGift]}`}
-                                >
-                                  <Heart className="w-2.5 h-2.5" />
-                                  {c.favoriteGift}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
+                          <CompanionCard key={c.id} companion={c} isCollab />
                         ))}
                       </div>
                     </div>
@@ -308,75 +393,117 @@ export function CompanionsPage() {
   );
 }
 
-export function RelicsPage({
-  collectedRelics,
-  onToggleRelic,
+function CompanionSheetCell({
+  companion,
+  isCollab,
 }: {
-  collectedRelics: string[];
-  onToggleRelic: (id: string) => void;
+  companion: CompanionEntry;
+  isCollab?: boolean;
 }) {
-  const pct = Math.round((collectedRelics.length / RELICS.length) * 100);
-
   return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <p className="text-xs font-semibold text-purple-300">Game Data</p>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-            Relic Collection Hub
-          </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
-            Track your relic sets and check off discovered pieces across Mythic and Legendary collections.
-          </p>
+    <div
+      className={`rounded-xl border p-2 flex items-center gap-2.5 transition-transform hover:scale-[1.01] ${
+        isCollab
+          ? 'border-teal-400/25 bg-[#162238]'
+          : 'border-white/10 bg-[#080d18]'
+      }`}
+    >
+      {companion.portrait ? (
+        <img
+          src={companion.portrait}
+          alt={companion.name}
+          className="w-12 h-12 rounded-lg object-cover bg-[#0f172a] border border-white/10 shrink-0 shadow-sm"
+          loading="lazy"
+        />
+      ) : (
+        <div
+          className={`w-12 h-12 rounded-lg border bg-[#0f172a] flex items-center justify-center font-display text-sm font-extrabold text-teal-300 shrink-0 shadow-sm ${
+            isCollab ? 'border-teal-400/25' : 'border-white/10'
+          }`}
+        >
+          {companion.name.slice(0, 2).toUpperCase()}
         </div>
+      )}
 
-        <div className="rounded-2xl border border-white/10 bg-[#1a1229] px-5 py-3 text-right">
-          <div className="text-xs text-purple-200/60">Tracked Progress</div>
-          <div className="font-display text-xl font-bold text-amber-300 tabular-nums">
-            {collectedRelics.length} / {RELICS.length} ({pct}%)
-          </div>
+      <div className="min-w-0 flex-1 space-y-0.5">
+        <div className="font-display text-xs font-bold text-white truncate">
+          {companion.name}
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {RELICS.map((r) => {
-          const owned = collectedRelics.includes(r.id);
-          return (
-            <button
-              key={r.id}
-              type="button"
-              onClick={() => onToggleRelic(r.id)}
-              className={`rounded-2xl border p-5 text-left flex items-start justify-between gap-4 transition-all ${
-                owned
-                  ? 'border-emerald-400/35 bg-emerald-500/10'
-                  : 'border-white/10 bg-[#1a1229] hover:border-white/25'
-              }`}
-            >
-              <div className="space-y-1.5">
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="font-semibold text-amber-300">{r.rarity}</span>
-                  <span className="text-purple-200/55">· {r.setName} · {r.slot}</span>
-                </div>
-                <div className="font-display text-base font-bold text-white">{r.name}</div>
-                <p className="text-xs text-purple-100/80">{r.bonus}</p>
-                <p className="text-[11px] text-purple-300/55">Source: {r.source}</p>
-              </div>
-              <span
-                className={`w-7 h-7 rounded-full border flex items-center justify-center shrink-0 ${
-                  owned
-                    ? 'bg-emerald-400 border-emerald-400 text-[#0c2015]'
-                    : 'border-white/20 text-transparent'
-                }`}
-              >
-                <Check className="w-4 h-4" />
-              </span>
-            </button>
-          );
-        })}
+        <div className="text-[11px] text-slate-400 truncate">
+          {companion.companionClass}
+        </div>
+        <div>
+          <span
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold ${
+              GIFT_BADGE[companion.favoriteGift] ??
+              'bg-teal-400/15 text-teal-200 border-teal-400/30'
+            }`}
+          >
+            <Heart className="w-2.5 h-2.5 shrink-0" />
+            {companion.favoriteGift}
+          </span>
+        </div>
       </div>
     </div>
   );
 }
+
+function CompanionCard({
+  companion,
+  isCollab,
+}: {
+  companion: CompanionEntry;
+  isCollab?: boolean;
+}) {
+  return (
+    <div
+      className={`rounded-2xl border p-3 flex items-center gap-3 transition-colors ${
+        isCollab
+          ? 'border-teal-400/20 bg-[#080d18] hover:border-teal-400/40'
+          : 'border-white/10 bg-[#080d18] hover:border-white/20'
+      }`}
+    >
+      {companion.portrait ? (
+        <img
+          src={companion.portrait}
+          alt={companion.name}
+          className={`w-12 h-12 rounded-xl object-cover bg-[#0f172a] border shrink-0 ${
+            isCollab ? 'border-teal-400/25' : 'border-white/10'
+          }`}
+          loading="lazy"
+        />
+      ) : (
+        <div
+          className={`w-12 h-12 rounded-xl border bg-[#0f172a] flex items-center justify-center font-display text-sm font-extrabold text-teal-300 shrink-0 ${
+            isCollab ? 'border-teal-400/25' : 'border-white/10'
+          }`}
+        >
+          {companion.name.slice(0, 2).toUpperCase()}
+        </div>
+      )}
+      <div className="min-w-0 flex-1 space-y-1">
+        <div className="font-display text-sm font-bold text-white truncate">
+          {companion.name}
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="text-slate-300 font-medium">
+            {companion.companionClass}
+          </span>
+          <span
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-semibold ${
+              GIFT_BADGE[companion.favoriteGift] ??
+              'bg-amber-400/15 text-amber-200 border-amber-400/30'
+            }`}
+          >
+            <Heart className="w-2.5 h-2.5" />
+            {companion.favoriteGift}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 
 export function FantomonsPage({
   userVotes,
@@ -395,12 +522,12 @@ export function FantomonsPage({
   const [formState, setFormState] = useState<Record<string, 'baby' | 'adult'>>({});
 
   const tierStyle = (t: string | null) => {
-    if (t === 'S+') return 'bg-amber-400 text-[#130b1f]';
+    if (t === 'S+') return 'bg-amber-400 text-[#06151c]';
     if (t === 'S') return 'bg-rose-500 text-white';
     if (t === 'A') return 'bg-purple-500 text-white';
     if (t === 'B') return 'bg-sky-500 text-white';
     if (t === 'C') return 'bg-slate-600 text-white';
-    return 'border border-white/15 bg-white/[0.04] text-purple-200/60';
+    return 'border border-white/15 bg-white/[0.04] text-slate-400';
   };
 
   const rarityStyle = (r: FantomonRarity) => {
@@ -430,24 +557,24 @@ export function FantomonsPage({
   ).length;
 
   const tierBuckets: { grade: TierGrade | 'Unranked'; label: string; badgeClass: string }[] = [
-    { grade: 'S+', label: 'S+ Tier', badgeClass: 'bg-amber-400 text-[#130b1f]' },
+    { grade: 'S+', label: 'S+ Tier', badgeClass: 'bg-amber-400 text-[#06151c]' },
     { grade: 'S', label: 'S Tier', badgeClass: 'bg-rose-500 text-white' },
     { grade: 'A', label: 'A Tier', badgeClass: 'bg-purple-500 text-white' },
     { grade: 'B', label: 'B Tier', badgeClass: 'bg-sky-500 text-white' },
     { grade: 'C', label: 'C Tier', badgeClass: 'bg-slate-600 text-white' },
-    { grade: 'Unranked', label: 'Unranked', badgeClass: 'bg-white/10 text-purple-200' },
+    { grade: 'Unranked', label: 'Unranked', badgeClass: 'bg-white/10 text-slate-200' },
   ];
 
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-rose-300">Rankings &amp; Game Data</p>
+          <p className="text-xs font-semibold text-teal-300">Rankings &amp; Game Data</p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
-            <Trophy className="w-7 h-7 text-amber-400" />
+            <Trophy className="w-7 h-7 text-teal-400" />
             <span>{viewTab === 'tier-list' ? 'Fantomon Tier List' : 'Fantomon Codex'}</span>
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Switch between the full {FANTOMONS.length}-Fantomon Codex (Baby &amp; Adult forms) and the open community Tier List. All Fantomons start unranked so community votes decide placement.
           </p>
         </div>
@@ -456,7 +583,7 @@ export function FantomonsPage({
           <div
             role="tablist"
             aria-label="Fantomon views"
-            className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#1a1229]"
+            className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#0f172a]"
           >
             <button
               type="button"
@@ -465,8 +592,8 @@ export function FantomonsPage({
               onClick={() => setViewTab('codex')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 viewTab === 'codex'
-                  ? 'bg-amber-400 text-[#130b1f]'
-                  : 'text-purple-200/75 hover:text-white'
+                  ? 'bg-teal-400 text-[#06151c]'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               Codex ({FANTOMONS.length})
@@ -479,7 +606,7 @@ export function FantomonsPage({
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 viewTab === 'tier-list'
                   ? 'bg-rose-500 text-white'
-                  : 'text-purple-200/75 hover:text-white'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               Tier List
@@ -492,7 +619,7 @@ export function FantomonsPage({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search Fantomon or skill…"
-            className="rounded-xl border border-white/12 bg-[#100a1b] px-4 py-2 text-xs text-white placeholder:text-purple-200/45 focus:outline-none focus:border-amber-400"
+            className="rounded-xl border border-white/12 bg-[#080d18] px-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
           />
         </div>
       </div>
@@ -501,14 +628,14 @@ export function FantomonsPage({
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
           {viewTab === 'tier-list' && (
-            <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#1a1229]">
+            <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#0f172a]">
               <button
                 type="button"
                 onClick={() => setStageTab('baby')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold ${
                   stageTab === 'baby'
-                    ? 'bg-amber-400 text-[#130b1f]'
-                    : 'text-purple-200/75 hover:text-white'
+                    ? 'bg-teal-400 text-[#06151c]'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 Baby Form
@@ -518,8 +645,8 @@ export function FantomonsPage({
                 onClick={() => setStageTab('adult')}
                 className={`px-3 py-1 rounded-lg text-xs font-semibold ${
                   stageTab === 'adult'
-                    ? 'bg-amber-400 text-[#130b1f]'
-                    : 'text-purple-200/75 hover:text-white'
+                    ? 'bg-teal-400 text-[#06151c]'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 Adult Form (Lv.100+)
@@ -535,8 +662,8 @@ export function FantomonsPage({
                 onClick={() => setRarityFilter(rar)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                   rarityFilter === rar
-                    ? 'bg-amber-400 text-[#130b1f]'
-                    : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
+                    ? 'bg-teal-400 text-[#06151c]'
+                    : 'border border-white/10 bg-[#0f172a] text-slate-300 hover:text-white'
                 }`}
               >
                 {rar}
@@ -552,8 +679,8 @@ export function FantomonsPage({
                 onClick={() => setRoleFilter(role)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                   roleFilter === role
-                    ? 'bg-purple-500 text-white'
-                    : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
+                    ? 'bg-sky-400 text-[#06151c]'
+                    : 'border border-white/10 bg-[#0f172a] text-slate-300 hover:text-white'
                 }`}
               >
                 {role}
@@ -562,7 +689,7 @@ export function FantomonsPage({
           </div>
         </div>
 
-        <div className="text-xs text-purple-200/75">
+        <div className="text-xs text-slate-300/80">
           Open community ballot ({stageTab === 'adult' && viewTab === 'tier-list' ? 'Adult' : 'Baby'}):{' '}
           <strong className="text-white">{votedCount}</strong> / {FANTOMONS.length} ranked
         </div>
@@ -583,7 +710,7 @@ export function FantomonsPage({
               <section
                 key={bucket.grade}
                 aria-label={bucket.label}
-                className="rounded-3xl border border-white/10 bg-[#1a1229] overflow-hidden grid grid-cols-1 md:grid-cols-12"
+                className="rounded-3xl border border-white/10 bg-[#0f172a] overflow-hidden grid grid-cols-1 md:grid-cols-12"
               >
                 <div
                   className={`md:col-span-2 p-4 flex md:flex-col items-center justify-between md:justify-center gap-1.5 font-display ${bucket.badgeClass}`}
@@ -596,7 +723,7 @@ export function FantomonsPage({
 
                 <div className="md:col-span-10 p-4">
                   {members.length === 0 ? (
-                    <p className="text-xs text-purple-200/50 py-2">
+                    <p className="text-xs text-slate-500 py-2">
                       No Fantomons ranked in {bucket.label} yet — vote on any Fantomon below to place it here.
                     </p>
                   ) : (
@@ -609,10 +736,10 @@ export function FantomonsPage({
                         return (
                           <div
                             key={f.id}
-                            className="rounded-2xl border border-white/10 bg-[#120c1d] p-3 flex flex-col gap-2.5"
+                            className="rounded-2xl border border-white/10 bg-[#080d18] p-3 flex flex-col gap-2.5"
                           >
                             <div className="flex items-center gap-3">
-                              <div className="w-11 h-11 rounded-xl border border-white/10 bg-[#1a1229] p-1 flex items-center justify-center shrink-0">
+                              <div className="w-11 h-11 rounded-xl border border-white/10 bg-[#0f172a] p-1 flex items-center justify-center shrink-0">
                                 {img ? (
                                   <img
                                     src={img}
@@ -620,7 +747,7 @@ export function FantomonsPage({
                                     className="w-full h-full object-contain"
                                   />
                                 ) : (
-                                  <span className="font-display text-xs font-bold text-amber-300">
+                                  <span className="font-display text-xs font-bold text-teal-300">
                                     {f.name.slice(0, 2).toUpperCase()}
                                   </span>
                                 )}
@@ -629,14 +756,14 @@ export function FantomonsPage({
                                 <div className="font-display text-sm font-bold text-white truncate">
                                   {f.name}
                                 </div>
-                                <div className="text-[10px] text-purple-200/65">
+                                <div className="text-[10px] text-slate-400">
                                   {f.rarity} · {f.role}
                                 </div>
                               </div>
                             </div>
 
                             <div className="flex items-center justify-between gap-1 pt-2 border-t border-white/6">
-                              <span className="text-[10px] text-purple-200/55">Vote:</span>
+                              <span className="text-[10px] text-slate-400">Vote:</span>
                               <div className="flex items-center gap-1">
                                 {TIER_GRADES.map((g) => {
                                   const active = myVote === g;
@@ -650,7 +777,7 @@ export function FantomonsPage({
                                       className={`w-6 h-6 rounded-md font-display text-[10px] font-bold border transition-all ${
                                         active
                                           ? `${tierStyle(g)} border-white`
-                                          : 'border-white/10 bg-white/[0.04] text-purple-200/75 hover:border-white/25 hover:text-white'
+                                          : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
                                       }`}
                                     >
                                       {g}
@@ -683,12 +810,12 @@ export function FantomonsPage({
             return (
               <article
                 key={f.id}
-                className="rounded-3xl border border-white/10 bg-[#1a1229] p-5 flex flex-col justify-between gap-4"
+                className="rounded-3xl border border-white/10 bg-[#0f172a] p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-16 h-16 rounded-2xl border border-white/10 bg-[#120c1d] flex items-center justify-center p-1.5 shrink-0">
+                      <div className="w-16 h-16 rounded-2xl border border-white/10 bg-[#080d18] flex items-center justify-center p-1.5 shrink-0">
                         {activeImg ? (
                           <img
                             src={activeImg}
@@ -696,7 +823,7 @@ export function FantomonsPage({
                             className="w-full h-full object-contain"
                           />
                         ) : (
-                          <span className="font-display text-lg font-extrabold text-amber-300">
+                          <span className="font-display text-lg font-extrabold text-teal-300">
                             {f.name.slice(0, 2).toUpperCase()}
                           </span>
                         )}
@@ -713,7 +840,7 @@ export function FantomonsPage({
                           >
                             {f.rarity}
                           </span>
-                          <span className="px-2 py-0.5 rounded-md bg-white/[0.05] text-purple-200/80 font-medium">
+                          <span className="px-2 py-0.5 rounded-md bg-white/[0.05] text-slate-300 font-medium">
                             {f.role}
                           </span>
                         </div>
@@ -731,14 +858,14 @@ export function FantomonsPage({
                   </div>
 
                   {f.adultImage && (
-                    <div className="inline-flex items-center gap-1 p-0.5 rounded-lg border border-white/10 bg-[#120c1d] text-[11px]">
+                    <div className="inline-flex items-center gap-1 p-0.5 rounded-lg border border-white/10 bg-[#080d18] text-[11px]">
                       <button
                         type="button"
                         onClick={() => setFormState((prev) => ({ ...prev, [f.id]: 'baby' }))}
                         className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
                           !showingAdult
-                            ? 'bg-amber-400 text-[#130b1f]'
-                            : 'text-purple-200/70 hover:text-white'
+                            ? 'bg-teal-400 text-[#06151c]'
+                            : 'text-slate-300 hover:text-white'
                         }`}
                       >
                         Baby
@@ -748,8 +875,8 @@ export function FantomonsPage({
                         onClick={() => setFormState((prev) => ({ ...prev, [f.id]: 'adult' }))}
                         className={`px-2.5 py-1 rounded-md font-semibold transition-colors ${
                           showingAdult
-                            ? 'bg-amber-400 text-[#130b1f]'
-                            : 'text-purple-200/70 hover:text-white'
+                            ? 'bg-teal-400 text-[#06151c]'
+                            : 'text-slate-300 hover:text-white'
                         }`}
                       >
                         Adult (Lv.{f.adultUnlockLevel ?? 100})
@@ -761,13 +888,13 @@ export function FantomonsPage({
                     {activeSkills.slice(0, 2).map((sk) => (
                       <div
                         key={sk.id}
-                        className="rounded-xl border border-white/8 bg-[#120c1d] p-3 space-y-1"
+                        className="rounded-xl border border-white/8 bg-[#080d18] p-3 space-y-1"
                       >
                         <div className="flex items-center justify-between gap-2 text-xs">
-                          <span className="font-bold text-amber-300 truncate">{sk.name}</span>
-                          <span className="text-[10px] text-purple-300/60 shrink-0">{sk.type}</span>
+                          <span className="font-bold text-teal-300 truncate">{sk.name}</span>
+                          <span className="text-[10px] text-slate-400 shrink-0">{sk.type}</span>
                         </div>
-                        <p className="text-xs text-purple-100/80 leading-relaxed line-clamp-3">
+                        <p className="text-xs text-slate-300/85 leading-relaxed line-clamp-3">
                           {sk.description}
                         </p>
                       </div>
@@ -777,7 +904,7 @@ export function FantomonsPage({
 
                 {/* Community Tier Vote Row */}
                 <div className="pt-3 border-t border-white/8 flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium text-purple-200/65">
+                  <span className="text-[11px] font-medium text-slate-400">
                     {consensus.grade ? consensus.label : 'Unranked · Vote:'}
                   </span>
                   <div className="flex items-center gap-1">
@@ -793,7 +920,7 @@ export function FantomonsPage({
                           className={`w-7 h-7 rounded-lg font-display text-[11px] font-bold border transition-all ${
                             active
                               ? `${tierStyle(g)} border-white shadow-sm scale-105`
-                              : 'border-white/10 bg-white/[0.04] text-purple-200/75 hover:border-white/25 hover:text-white'
+                              : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
                           }`}
                         >
                           {g}
@@ -805,210 +932,6 @@ export function FantomonsPage({
               </article>
             );
           })}
-        </div>
-      )}
-    </div>
-  );
-}
-
-export function WorldMapPage({
-  foundMapPins,
-  onTogglePin,
-}: {
-  foundMapPins: string[];
-  onTogglePin: (id: string) => void;
-}) {
-  const [typeFilter, setTypeFilter] = useState<'All' | 'Chest' | 'Statue' | 'Portal' | 'Plant'>('All');
-
-  const pins = WORLD_MAP_PINS.filter((p) => (typeFilter === 'All' ? true : p.type === typeFilter));
-
-  return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div className="space-y-2">
-          <p className="text-xs font-semibold text-purple-300">Game Data</p>
-          <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
-            <MapPin className="w-7 h-7 text-amber-400" />
-            <span>World Map</span>
-          </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
-            Every chest, statue, portal and gathering plant across Astrea. Click any pin or checklist row to tick off what you found.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {(['All', 'Chest', 'Statue', 'Portal', 'Plant'] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTypeFilter(t)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold ${
-                typeFilter === t
-                  ? 'bg-amber-400 text-[#130b1f]'
-                  : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Interactive Map Canvas */}
-        <div className="lg:col-span-7 relative rounded-3xl border border-white/12 overflow-hidden bg-[#150e23]">
-          <img
-            src="/src/assets/images/showcase_world_map_1796713585070.jpg"
-            alt="Astrea kingdom overworld map"
-            referrerPolicy="no-referrer"
-            className="w-full h-auto block"
-          />
-          {pins.map((pin) => {
-            const found = foundMapPins.includes(pin.id);
-            return (
-              <button
-                key={pin.id}
-                type="button"
-                aria-label={`${pin.name} (${found ? 'Found' : 'Unclaimed'})`}
-                onClick={() => onTogglePin(pin.id)}
-                style={{ left: `${pin.xPct}%`, top: `${pin.yPct}%` }}
-                className={`absolute -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full border-2 flex items-center justify-center shadow-lg transition-transform hover:scale-115 ${
-                  found
-                    ? 'bg-emerald-400 border-white text-[#0c2015] opacity-85'
-                    : 'bg-amber-400 border-[#130b1f] text-[#130b1f]'
-                }`}
-              >
-                {found ? <Check className="w-4 h-4" /> : <MapPin className="w-4 h-4" />}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Checklist */}
-        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#1a1229] p-5 space-y-3 max-h-[540px] overflow-y-auto">
-          <div className="flex items-center justify-between pb-2 border-b border-white/8">
-            <h2 className="font-display text-base font-bold text-white">Discovery Checklist</h2>
-            <span className="font-mono-tabular text-xs font-bold text-amber-300">
-              {foundMapPins.length} / {WORLD_MAP_PINS.length}
-            </span>
-          </div>
-          {pins.map((pin) => {
-            const found = foundMapPins.includes(pin.id);
-            return (
-              <button
-                key={pin.id}
-                type="button"
-                onClick={() => onTogglePin(pin.id)}
-                className={`w-full rounded-2xl border p-3.5 text-left flex items-start justify-between gap-3 transition-colors ${
-                  found
-                    ? 'border-emerald-400/30 bg-emerald-500/10'
-                    : 'border-white/8 bg-white/[0.03] hover:bg-white/[0.06]'
-                }`}
-              >
-                <div>
-                  <div className="text-[11px] font-semibold text-amber-300">
-                    {pin.kingdom} · {pin.type}
-                  </div>
-                  <div className="text-sm font-bold text-white mt-0.5">{pin.name}</div>
-                  <div className="text-xs text-purple-200/70 mt-0.5">{pin.reward}</div>
-                </div>
-                <span
-                  className={`w-6 h-6 rounded-full border flex items-center justify-center shrink-0 ${
-                    found ? 'bg-emerald-400 border-emerald-400 text-[#0c2015]' : 'border-white/20 text-transparent'
-                  }`}
-                >
-                  <Check className="w-3.5 h-3.5" />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function SecondaryRoutePage({ route }: { route: string }) {
-  const [cartLevel, setCartLevel] = useState(14);
-
-  const meta: Record<string, { title: string; section: string; desc: string; icon: typeof BookOpen }> = {
-    '/cart': {
-      title: 'Cart Upgrades',
-      section: 'Planners',
-      desc: 'Hourly resource output, storage cap duration, and upgrade costs per Cart level.',
-      icon: Calculator,
-    },
-    '/gear': {
-      title: 'Gear & Gems',
-      section: 'Game Data',
-      desc: 'Upgrade material curves, Gear Resonance breakpoints, and set bonuses.',
-      icon: Gem,
-    },
-    '/cookbook': {
-      title: 'Cookbook',
-      section: 'Game Data',
-      desc: 'Every dish recipe, buff duration, and World Map gathering spot for ingredients.',
-      icon: Utensils,
-    },
-  };
-
-  const info = meta[route] ?? {
-    title: 'Compass Reference',
-    section: 'Sword x Staff Compass',
-    desc: 'Interactive planner and game data breakdown.',
-    icon: Sparkles,
-  };
-  const Icon = info.icon;
-
-  return (
-    <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="space-y-2">
-        <p className="text-xs font-semibold text-amber-300">{info.section}</p>
-        <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
-          <Icon className="w-7 h-7 text-amber-400" />
-          <span>{info.title}</span>
-        </h1>
-        <p className="text-sm text-purple-100/75 max-w-2xl">{info.desc}</p>
-      </div>
-
-      {route === '/cart' ? (
-        <div className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-4">
-            <label htmlFor="cart-level-slider" className="block text-xs font-semibold text-purple-200/80">
-              Cart Level: {cartLevel}
-            </label>
-            <input
-              id="cart-level-slider"
-              type="range"
-              min={1}
-              max={40}
-              value={cartLevel}
-              onChange={(e) => setCartLevel(Number(e.target.value))}
-              className="w-full accent-lime-400"
-            />
-          </div>
-          <div className="rounded-2xl border border-lime-400/25 bg-lime-400/10 p-5 space-y-2">
-            <div className="text-xs font-semibold text-lime-300">Calculated Output</div>
-            <div className="font-display text-3xl font-extrabold text-white tabular-nums">
-              {(cartLevel * 420 + 1200).toLocaleString()} Rolla / hr
-            </div>
-            <p className="text-xs text-purple-200/75">
-              Storage cap: {8 + Math.floor(cartLevel / 4)} hours before overflow.
-            </p>
-          </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {[
-            { title: 'Core Tier Reference', detail: 'Verified against current season game tables and patch notes.' },
-            { title: 'Optimal Value Path', detail: 'Prioritize daily stamina refills, Relic sets, and Crucible T5+ clears.' },
-            { title: 'Season Benchmarks', detail: 'Compare upgrade milestones and crafting efficiency across seasons.' },
-          ].map((card) => (
-            <div key={card.title} className="rounded-2xl border border-white/10 bg-[#1a1229] p-5 space-y-2">
-              <h2 className="font-display text-base font-bold text-white">{card.title}</h2>
-              <p className="text-xs text-purple-200/75 leading-relaxed">{card.detail}</p>
-            </div>
-          ))}
         </div>
       )}
     </div>

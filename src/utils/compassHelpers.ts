@@ -116,3 +116,16 @@ export function normalizeSkillRangeGrid(range?: SkillRangeData): NormalizedRange
     },
   };
 }
+
+export const DEFAULT_PHP_PER_USD = 64;
+
+export function usdCentsToPhp(usdCents: number, phpPerUsd = DEFAULT_PHP_PER_USD): number {
+  const safeRate = Number.isFinite(phpPerUsd) && phpPerUsd > 0 ? phpPerUsd : DEFAULT_PHP_PER_USD;
+  return Math.max(0, Math.round((usdCents / 100) * safeRate));
+}
+
+export function formatPhpEstimate(phpAmount: number, approximate = true): string {
+  const rounded = Math.max(0, Math.round(phpAmount));
+  return `${approximate ? '~' : ''}₱${rounded.toLocaleString('en-US')}`;
+}
+

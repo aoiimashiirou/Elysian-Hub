@@ -111,11 +111,11 @@ export function CodesPage({
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-orange-300">Events & Servers</p>
+          <p className="text-xs font-semibold text-teal-300">Events &amp; Servers</p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
             Gift Codes
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-xl">
+          <p className="text-sm text-slate-300/80 max-w-xl">
             Upload new redemption codes manually or from a file, track rewards, and mark codes you have already claimed.
           </p>
         </div>
@@ -127,13 +127,13 @@ export function CodesPage({
               setAddOpen((v) => !v);
               setUploadError('');
             }}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-4 py-2 text-xs font-bold transition-colors shadow-lg shadow-amber-500/15"
+            className="inline-flex items-center gap-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-4 py-2 text-xs font-bold transition-colors shadow-lg shadow-teal-500/15"
           >
             {addOpen ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
             <span>{addOpen ? 'Close' : 'Add code'}</span>
           </button>
 
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#1a1229]">
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#0f172a]">
             {(['all', 'working', 'expired'] as const).map((tab) => (
               <button
                 key={tab}
@@ -141,8 +141,8 @@ export function CodesPage({
                 onClick={() => setFilter(tab)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize transition-colors ${
                   filter === tab
-                    ? 'bg-amber-400 text-[#130b1f]'
-                    : 'text-purple-200/75 hover:text-white'
+                    ? 'bg-teal-400 text-[#06151c]'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {tab}
@@ -162,12 +162,12 @@ export function CodesPage({
       {addOpen && (
         <section
           aria-label="Upload new gift code"
-          className="rounded-3xl border border-amber-400/30 bg-[#1a1229] p-6 space-y-5 shadow-2xl"
+          className="rounded-3xl border border-teal-400/30 bg-[#0f172a] p-6 space-y-5 shadow-2xl"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-lg font-bold text-white">Upload New Gift Code</h2>
-              <p className="text-xs text-purple-200/70 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Enter a new gift code below or upload a .txt, .csv, or .json list.
               </p>
             </div>
@@ -182,9 +182,9 @@ export function CodesPage({
               />
               <label
                 htmlFor="gift-code-file-upload"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] px-3.5 py-2 text-xs font-semibold text-purple-100 cursor-pointer transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] hover:bg-white/[0.1] px-3.5 py-2 text-xs font-semibold text-slate-100 cursor-pointer transition-colors"
               >
-                <Upload className="w-3.5 h-3.5 text-amber-300" />
+                <Upload className="w-3.5 h-3.5 text-teal-300" />
                 <span>Upload from file</span>
               </label>
             </div>
@@ -192,7 +192,7 @@ export function CodesPage({
 
           <form onSubmit={handleSubmitNewCode} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-4 space-y-1.5">
-              <label htmlFor="new-gift-code" className="block text-xs font-medium text-purple-200/80">
+              <label htmlFor="new-gift-code" className="block text-xs font-medium text-slate-300">
                 Gift code
               </label>
               <input
@@ -202,12 +202,12 @@ export function CodesPage({
                 onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
                 placeholder="e.g. MANILA7AM"
                 required
-                className="w-full rounded-xl border border-white/15 bg-[#100a1b] px-3.5 py-2.5 font-mono-tabular text-sm text-white placeholder:text-purple-200/35 focus:outline-none focus:border-amber-400"
+                className="w-full rounded-xl border border-white/15 bg-[#080d18] px-3.5 py-2.5 font-mono-tabular text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
               />
             </div>
 
             <div className="md:col-span-5 space-y-1.5">
-              <label htmlFor="new-gift-rewards" className="block text-xs font-medium text-purple-200/80">
+              <label htmlFor="new-gift-rewards" className="block text-xs font-medium text-slate-300">
                 Rewards
               </label>
               <input
@@ -216,28 +216,28 @@ export function CodesPage({
                 value={rewardsInput}
                 onChange={(e) => setRewardsInput(e.target.value)}
                 placeholder="e.g. Dawnium x500, Summon Ticket x5"
-                className="w-full rounded-xl border border-white/15 bg-[#100a1b] px-3.5 py-2.5 text-sm text-white placeholder:text-purple-200/35 focus:outline-none focus:border-amber-400"
+                className="w-full rounded-xl border border-white/15 bg-[#080d18] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
               />
             </div>
 
             <div className="md:col-span-3 flex items-center gap-2">
               <div className="flex-1 space-y-1.5">
-                <label htmlFor="new-gift-status" className="block text-xs font-medium text-purple-200/80">
+                <label htmlFor="new-gift-status" className="block text-xs font-medium text-slate-300">
                   Status
                 </label>
                 <select
                   id="new-gift-status"
                   value={statusInput}
                   onChange={(e) => setStatusInput(e.target.value as 'working' | 'expired')}
-                  className="w-full rounded-xl border border-white/15 bg-[#100a1b] px-3 py-2.5 text-sm text-white"
+                  className="w-full rounded-xl border border-white/15 bg-[#080d18] px-3 py-2.5 text-sm text-white"
                 >
-                  <option value="working" className="bg-[#1a1229]">Working</option>
-                  <option value="expired" className="bg-[#1a1229]">Expired</option>
+                  <option value="working" className="bg-[#0f172a]">Working</option>
+                  <option value="expired" className="bg-[#0f172a]">Expired</option>
                 </select>
               </div>
               <button
                 type="submit"
-                className="rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-4 py-2.5 text-xs font-bold transition-colors shrink-0"
+                className="rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-4 py-2.5 text-xs font-bold transition-colors shrink-0"
               >
                 Upload code
               </button>
@@ -249,15 +249,15 @@ export function CodesPage({
       )}
 
       {filtered.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-white/15 bg-[#1a1229]/60 p-10 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center mx-auto">
-            <Gift className="w-6 h-6 text-amber-300" />
+        <div className="rounded-3xl border border-dashed border-white/15 bg-[#0f172a]/70 p-10 text-center space-y-4">
+          <div className="w-12 h-12 rounded-2xl bg-teal-400/15 border border-teal-400/30 flex items-center justify-center mx-auto">
+            <Gift className="w-6 h-6 text-teal-300" />
           </div>
           <div className="space-y-1">
             <h2 className="font-display text-lg font-bold text-white">
               {codes.length === 0 ? 'No gift codes added yet' : `No ${filter} gift codes`}
             </h2>
-            <p className="text-xs text-purple-200/70 max-w-md mx-auto">
+            <p className="text-xs text-slate-400 max-w-md mx-auto">
               {codes.length === 0
                 ? 'Click "Add code" above to upload your first redemption code or import a file.'
                 : 'Switch tabs or click "Add code" to upload a new code.'}
@@ -267,7 +267,7 @@ export function CodesPage({
             <button
               type="button"
               onClick={() => setAddOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-4 py-2 text-xs font-bold transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-4 py-2 text-xs font-bold transition-colors"
             >
               <Plus className="w-4 h-4" />
               <span>Add code</span>
@@ -284,29 +284,29 @@ export function CodesPage({
                 key={item.code}
                 className={`rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-colors ${
                   item.status === 'expired'
-                    ? 'border-white/6 bg-[#160f23]/60 opacity-65'
+                    ? 'border-white/6 bg-[#080d18]/75 opacity-65'
                     : isRedeemed
                     ? 'border-emerald-400/30 bg-emerald-500/5'
-                    : 'border-white/10 bg-[#1a1229]'
+                    : 'border-white/10 bg-[#0f172a]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <div className="flex items-center gap-2.5">
-                      <Gift className="w-4 h-4 text-amber-400" />
+                      <Gift className="w-4 h-4 text-teal-400" />
                       <span className="font-mono-tabular text-lg font-bold text-white">
                         {item.code}
                       </span>
                     </div>
-                    <p className="text-xs text-purple-200/75 mt-2">{item.rewards}</p>
-                    <p className="text-[11px] text-purple-300/45 mt-1">Added {item.addedDate}</p>
+                    <p className="text-xs text-slate-300/80 mt-2">{item.rewards}</p>
+                    <p className="text-[11px] text-slate-500 mt-1">Added {item.addedDate}</p>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${
                         item.status === 'working'
                           ? 'bg-emerald-500/15 text-emerald-300'
-                          : 'bg-white/10 text-purple-300/60'
+                          : 'bg-white/10 text-slate-400'
                       }`}
                     >
                       {item.status === 'working' ? 'Working' : 'Expired'}
@@ -315,7 +315,7 @@ export function CodesPage({
                       type="button"
                       onClick={() => onRemoveCode(item.code)}
                       aria-label={`Remove ${item.code}`}
-                      className="p-1.5 rounded-lg text-purple-300/50 hover:text-rose-300 hover:bg-white/5 transition-colors"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-300 hover:bg-white/5 transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -327,7 +327,7 @@ export function CodesPage({
                     type="button"
                     onClick={() => onToggleRedeemed(item.code)}
                     className={`inline-flex items-center gap-1.5 text-xs font-medium ${
-                      isRedeemed ? 'text-emerald-300' : 'text-purple-200/70 hover:text-white'
+                      isRedeemed ? 'text-emerald-300' : 'text-slate-300 hover:text-white'
                     }`}
                   >
                     <Check className="w-3.5 h-3.5" />
@@ -338,7 +338,7 @@ export function CodesPage({
                     <button
                       type="button"
                       onClick={() => copyCode(item.code)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-3.5 py-1.5 text-xs font-bold transition-colors"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-3.5 py-1.5 text-xs font-bold transition-colors"
                     >
                       {isCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       <span>{isCopied ? 'Copied' : 'Copy code'}</span>
@@ -351,7 +351,7 @@ export function CodesPage({
         </div>
       )}
 
-      <div className="rounded-2xl border border-white/10 bg-[#1a1229] p-5 text-xs text-purple-200/75 space-y-1.5">
+      <div className="rounded-2xl border border-white/10 bg-[#0f172a] p-5 text-xs text-slate-300/80 space-y-1.5">
         <p className="font-semibold text-white">How to redeem in Sword x Staff</p>
         <p>Open Settings → Account → Gift Code in the top-left profile menu, paste any working code above, and claim rewards from your in-game Mailbox.</p>
       </div>
@@ -370,12 +370,12 @@ export function ClassTierListPage({
   const [regionFilter, setRegionFilter] = useState<string>('all');
 
   const tierStyle = (t: string | null) => {
-    if (t === 'S+') return 'bg-amber-400 text-[#130b1f]';
+    if (t === 'S+') return 'bg-amber-400 text-[#06151c]';
     if (t === 'S') return 'bg-rose-500 text-white';
     if (t === 'A') return 'bg-purple-500 text-white';
     if (t === 'B') return 'bg-sky-500 text-white';
     if (t === 'C') return 'bg-slate-600 text-white';
-    return 'border border-white/15 bg-white/[0.04] text-purple-200/60';
+    return 'border border-white/15 bg-white/[0.04] text-slate-400';
   };
 
   const allClasses = CLASS_REGIONS.flatMap((r) => r.classes);
@@ -397,12 +397,12 @@ export function ClassTierListPage({
             <Trophy className="w-7 h-7 text-rose-400" />
             <span>Class Tier List</span>
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Every class from T1 Verdantglade to T8 Aeperis starts unranked. Review the region progression summary at the top, then cast your votes below across PvE, Arena PvP, and Crucible Bossing.
           </p>
         </div>
 
-        <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#1a1229] shrink-0">
+        <div className="inline-flex items-center gap-1 p-1 rounded-xl border border-white/10 bg-[#0f172a] shrink-0">
           {[
             { id: 'pve', label: 'PvE Progression' },
             { id: 'pvp', label: 'Arena PvP' },
@@ -415,7 +415,7 @@ export function ClassTierListPage({
               className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
                 mode === m.id
                   ? 'bg-rose-500 text-white'
-                  : 'text-purple-200/75 hover:text-white'
+                  : 'text-slate-300 hover:text-white'
               }`}
             >
               {m.label}
@@ -427,18 +427,18 @@ export function ClassTierListPage({
       {/* TOP REGION SUMMARY (BEFORE VOTING) */}
       <section
         aria-label="Class Tiers by Region Summary"
-        className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4"
+        className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-lg font-bold text-white">
               Class Tiers by Region Summary (T1 – T8)
             </h2>
-            <p className="text-xs text-purple-200/70">
+            <p className="text-xs text-slate-400">
               Overview of all {allClasses.length} advancements from T1 Verdantglade through T8 Aeperis. Click a region chip to focus voting below.
             </p>
           </div>
-          <span className="text-xs font-mono-tabular text-amber-300 font-semibold">
+          <span className="text-xs font-mono-tabular text-teal-300 font-semibold">
             {votedInMode} / {allClasses.length} voted in {mode.toUpperCase()}
           </span>
         </div>
@@ -452,7 +452,7 @@ export function ClassTierListPage({
                 className={`rounded-2xl border p-3.5 space-y-2.5 transition-colors ${
                   active
                     ? 'border-rose-400/55 bg-rose-500/10'
-                    : 'border-white/8 bg-[#120c1d]'
+                    : 'border-white/8 bg-[#080d18]'
                 }`}
               >
                 <button
@@ -469,7 +469,7 @@ export function ClassTierListPage({
                         {reg.name}
                       </span>
                     </div>
-                    <p className="text-[11px] text-purple-200/60 mt-0.5">{reg.subtitle}</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">{reg.subtitle}</p>
                   </div>
                 </button>
 
@@ -480,14 +480,14 @@ export function ClassTierListPage({
                     return (
                       <div
                         key={cls.siteClassId}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#1a1229] px-2 py-1 text-[11px]"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#0f172a] px-2 py-1 text-[11px]"
                       >
                         <img
                           src={cls.icon}
                           alt={cls.name}
                           className="w-5 h-5 rounded-md object-cover shrink-0"
                         />
-                        <span className="font-medium text-purple-100">{cls.name}</span>
+                        <span className="font-medium text-slate-100">{cls.name}</span>
                         <span
                           className={`px-1.5 py-0.5 rounded-sm font-display text-[10px] font-bold ${tierStyle(
                             consensus.grade
@@ -514,7 +514,7 @@ export function ClassTierListPage({
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
               regionFilter === 'all'
                 ? 'bg-rose-500 text-white'
-                : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
+                : 'border border-white/10 bg-[#0f172a] text-slate-300 hover:text-white'
             }`}
           >
             All Regions (T1–T8)
@@ -527,14 +527,14 @@ export function ClassTierListPage({
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                 regionFilter === reg.id
                   ? 'bg-rose-500 text-white'
-                  : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
+                  : 'border border-white/10 bg-[#0f172a] text-slate-300 hover:text-white'
               }`}
             >
               {reg.label} {reg.name}
             </button>
           ))}
         </div>
-        <span className="text-xs text-purple-300/65">
+        <span className="text-xs text-slate-400">
           All classes start Unranked (—) · Click a grade again to clear your vote
         </span>
       </div>
@@ -550,12 +550,12 @@ export function ClassTierListPage({
                 </span>
                 <h2 className="font-display text-xl font-extrabold text-white">{reg.name}</h2>
                 {reg.upcoming && (
-                  <span className="rounded-md border border-amber-400/35 bg-amber-400/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                  <span className="rounded-md border border-teal-400/35 bg-teal-400/15 px-2 py-0.5 text-[10px] font-bold text-teal-300">
                     Upcoming Tier
                   </span>
                 )}
               </div>
-              <span className="text-xs text-purple-200/65">{reg.subtitle}</span>
+              <span className="text-xs text-slate-400">{reg.subtitle}</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -567,7 +567,7 @@ export function ClassTierListPage({
                 return (
                   <div
                     key={cls.siteClassId}
-                    className="rounded-2xl border border-white/10 bg-[#1a1229] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="rounded-2xl border border-white/10 bg-[#0f172a] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div
@@ -581,7 +581,7 @@ export function ClassTierListPage({
                       <img
                         src={cls.icon}
                         alt={cls.name}
-                        className="w-11 h-11 rounded-xl object-cover border border-white/10 bg-[#120c1d] shrink-0"
+                        className="w-11 h-11 rounded-xl object-cover border border-white/10 bg-[#080d18] shrink-0"
                       />
                       <div className="min-w-0 space-y-1">
                         <h3 className="font-display text-base font-bold text-white truncate">
@@ -595,7 +595,7 @@ export function ClassTierListPage({
                           >
                             {CLASS_LINE_LABELS[cls.line]}
                           </span>
-                          <span className="text-[11px] text-purple-200/60">
+                          <span className="text-[11px] text-slate-400">
                             {consensus.label}
                           </span>
                         </div>
@@ -615,7 +615,7 @@ export function ClassTierListPage({
                             className={`w-8 h-8 rounded-xl font-display text-xs font-bold border transition-all ${
                               active
                                 ? `${tierStyle(g)} border-white shadow-md scale-105`
-                                : 'border-white/10 bg-white/[0.04] text-purple-200/75 hover:border-white/25 hover:text-white'
+                                : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
                             }`}
                           >
                             {g}
@@ -655,12 +655,12 @@ export function XpCalculatorPage() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-lime-300">Planners</p>
+        <p className="text-xs font-semibold text-teal-300">Planners</p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
-          <Gauge className="w-7 h-7 text-lime-400" />
-          <span>Levels & Pace (XP Calculator)</span>
+          <Gauge className="w-7 h-7 text-teal-400" />
+          <span>Levels &amp; Pace (XP Calculator)</span>
         </h1>
-        <p className="text-sm text-purple-100/75 max-w-2xl">
+        <p className="text-sm text-slate-300/80 max-w-2xl">
           Calculate the exact XP and hours needed to reach your target level in any season, including Season Levels past the cap.
         </p>
       </div>
@@ -668,9 +668,9 @@ export function XpCalculatorPage() {
       {/* Main Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Controls */}
-        <div className="lg:col-span-6 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-6">
+        <div className="lg:col-span-6 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-6">
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-purple-200/80 block">Season</span>
+            <span className="text-xs font-semibold text-slate-300 block">Season</span>
             <div role="group" aria-label="Season" className="grid grid-cols-6 gap-1.5">
               {SEASONS.map((s) => (
                 <button
@@ -684,23 +684,23 @@ export function XpCalculatorPage() {
                   }}
                   className={`py-2 rounded-xl text-xs font-bold transition-colors ${
                     seasonId === s.id
-                      ? 'bg-lime-400 text-[#0d1c0a]'
-                      : 'border border-white/10 bg-white/[0.04] text-purple-200 hover:text-white'
+                      ? 'bg-teal-400 text-[#06151c]'
+                      : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white'
                   }`}
                 >
                   {s.id}
                 </button>
               ))}
             </div>
-            <p className="text-xs text-purple-200/70">
+            <p className="text-xs text-slate-400">
               {plan.season.name} · {plan.season.subtitle}{' '}
-              <span className="text-lime-300">({plan.season.tierLabel})</span>
+              <span className="text-teal-300">({plan.season.tierLabel})</span>
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="xp-current-lvl" className="text-xs font-medium text-purple-200/80 block">
+              <label htmlFor="xp-current-lvl" className="text-xs font-medium text-slate-300 block">
                 Current level
               </label>
               <input
@@ -710,11 +710,11 @@ export function XpCalculatorPage() {
                 max={plan.season.maxLevel - 1}
                 value={currentLevel}
                 onChange={(e) => setCurrentLevel(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full rounded-xl border border-white/15 bg-[#100a1b] px-3.5 py-2 font-mono-tabular text-sm text-white"
+                className="w-full rounded-xl border border-white/15 bg-[#080d18] px-3.5 py-2 font-mono-tabular text-sm text-white focus:outline-none focus:border-teal-400"
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="xp-target-lvl" className="text-xs font-medium text-purple-200/80 block">
+              <label htmlFor="xp-target-lvl" className="text-xs font-medium text-slate-300 block">
                 Target level
               </label>
               <input
@@ -724,7 +724,7 @@ export function XpCalculatorPage() {
                 max={plan.season.maxLevel}
                 value={targetLevel}
                 onChange={(e) => setTargetLevel(Math.min(plan.season.maxLevel, Number(e.target.value) || 2))}
-                className="w-full rounded-xl border border-white/15 bg-[#100a1b] px-3.5 py-2 font-mono-tabular text-sm text-white"
+                className="w-full rounded-xl border border-white/15 bg-[#080d18] px-3.5 py-2 font-mono-tabular text-sm text-white focus:outline-none focus:border-teal-400"
               />
             </div>
           </div>
@@ -738,7 +738,7 @@ export function XpCalculatorPage() {
                 max={plan.season.maxLevel - 1}
                 value={plan.currentLevel}
                 onChange={(e) => setCurrentLevel(Number(e.target.value))}
-                className="accent-lime-400"
+                className="accent-teal-400"
               />
               <input
                 aria-label="Target level slider"
@@ -747,10 +747,10 @@ export function XpCalculatorPage() {
                 max={plan.season.maxLevel}
                 value={plan.targetLevel}
                 onChange={(e) => setTargetLevel(Number(e.target.value))}
-                className="accent-amber-400"
+                className="accent-sky-400"
               />
             </div>
-            <div className="flex justify-between text-[11px] font-mono-tabular text-purple-200/55">
+            <div className="flex justify-between text-[11px] font-mono-tabular text-slate-400">
               <span>Lv 1</span>
               <span>Cap {plan.season.capLevel}</span>
               <span>Lv {plan.season.maxLevel}</span>
@@ -759,7 +759,7 @@ export function XpCalculatorPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label htmlFor="xp-earned" className="text-xs font-medium text-purple-200/80 block">
+              <label htmlFor="xp-earned" className="text-xs font-medium text-slate-300 block">
                 XP already earned toward next level
               </label>
               <input
@@ -768,11 +768,11 @@ export function XpCalculatorPage() {
                 min={0}
                 value={earnedTowardNext}
                 onChange={(e) => setEarnedTowardNext(Math.max(0, Number(e.target.value) || 0))}
-                className="w-full rounded-xl border border-white/15 bg-[#100a1b] px-3.5 py-2 font-mono-tabular text-sm text-white"
+                className="w-full rounded-xl border border-white/15 bg-[#080d18] px-3.5 py-2 font-mono-tabular text-sm text-white focus:outline-none focus:border-teal-400"
               />
             </div>
             <div className="space-y-1.5">
-              <label htmlFor="xp-rate" className="text-xs font-medium text-purple-200/80 block">
+              <label htmlFor="xp-rate" className="text-xs font-medium text-slate-300 block">
                 XP per hour (optional)
               </label>
               <input
@@ -782,59 +782,59 @@ export function XpCalculatorPage() {
                 placeholder="e.g. 500000"
                 value={xpPerHour}
                 onChange={(e) => setXpPerHour(Math.max(0, Number(e.target.value) || 0))}
-                className="w-full rounded-xl border border-white/15 bg-[#100a1b] px-3.5 py-2 font-mono-tabular text-sm text-white"
+                className="w-full rounded-xl border border-white/15 bg-[#080d18] px-3.5 py-2 font-mono-tabular text-sm text-white focus:outline-none focus:border-teal-400"
               />
             </div>
           </div>
         </div>
 
         {/* Results */}
-        <div className="lg:col-span-6 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-6">
-          <div className="rounded-2xl border border-lime-400/25 bg-lime-400/10 p-5 flex items-center justify-between gap-4">
+        <div className="lg:col-span-6 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-6">
+          <div className="rounded-2xl border border-teal-400/25 bg-teal-400/10 p-5 flex items-center justify-between gap-4">
             <div>
-              <div className="text-xs font-semibold text-lime-300">XP still needed</div>
+              <div className="text-xs font-semibold text-teal-300">XP still needed</div>
               <div className="font-display text-3xl sm:text-4xl font-extrabold text-white tabular-nums mt-1">
                 {plan.xpStillNeeded.toLocaleString()}
               </div>
             </div>
-            <div className="font-mono-tabular text-xs font-bold text-lime-200 bg-black/30 px-3 py-1.5 rounded-xl">
+            <div className="font-mono-tabular text-xs font-bold text-teal-200 bg-black/30 px-3 py-1.5 rounded-xl">
               Lv {plan.currentLevel} → {plan.targetLevel}
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3.5">
-              <div className="text-[11px] text-purple-200/60">To next level</div>
+            <div className="rounded-2xl border border-white/8 bg-[#080d18] p-3.5">
+              <div className="text-[11px] text-slate-400">To next level</div>
               <div className="font-mono-tabular text-sm sm:text-base font-bold text-white mt-1">
                 {plan.xpToNextLevel.toLocaleString()}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3.5">
-              <div className="text-[11px] text-purple-200/60">Levels to gain</div>
+            <div className="rounded-2xl border border-white/8 bg-[#080d18] p-3.5">
+              <div className="text-[11px] text-slate-400">Levels to gain</div>
               <div className="font-mono-tabular text-sm sm:text-base font-bold text-white mt-1">
                 {plan.levelsToGain}
               </div>
             </div>
-            <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3.5">
-              <div className="text-[11px] text-purple-200/60">Time at your rate</div>
-              <div className="font-mono-tabular text-sm sm:text-base font-bold text-amber-300 mt-1">
+            <div className="rounded-2xl border border-white/8 bg-[#080d18] p-3.5">
+              <div className="text-[11px] text-slate-400">Time at your rate</div>
+              <div className="font-mono-tabular text-sm sm:text-base font-bold text-sky-300 mt-1">
                 {plan.timeFormatted}
               </div>
             </div>
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold text-purple-200/75">Along the way</p>
+            <p className="text-xs font-semibold text-slate-300">Along the way</p>
             <ul className="divide-y divide-white/6">
               {plan.milestones.map((m) => (
                 <li key={m.level} className="flex items-center justify-between py-2 text-xs">
                   <span className="font-semibold text-white">
                     Lv {m.level}{' '}
                     {m.isTarget && (
-                      <span className="ml-1.5 text-[10px] font-bold text-lime-300">Target</span>
+                      <span className="ml-1.5 text-[10px] font-bold text-teal-300">Target</span>
                     )}
                   </span>
-                  <span className="font-mono-tabular text-purple-100/80">
+                  <span className="font-mono-tabular text-slate-300">
                     {m.xpFromStart.toLocaleString()} XP
                   </span>
                 </li>
@@ -845,22 +845,22 @@ export function XpCalculatorPage() {
       </div>
 
       {/* Interactive XP per Level Chart */}
-      <div className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4">
+      <div className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-base font-bold text-white">
               XP per level · {plan.season.name}
             </h2>
-            <p className="text-xs text-purple-200/65">
+            <p className="text-xs text-slate-400">
               Click any bar to set that level as your target.
             </p>
           </div>
           <div className="flex items-center gap-4 text-xs">
-            <span className="inline-flex items-center gap-1.5 text-lime-300">
-              <span className="w-2.5 h-2.5 rounded-xs bg-lime-400" /> Your climb
+            <span className="inline-flex items-center gap-1.5 text-teal-300">
+              <span className="w-2.5 h-2.5 rounded-xs bg-teal-400" /> Your climb
             </span>
-            <span className="inline-flex items-center gap-1.5 text-amber-300">
-              <span className="w-2.5 h-2.5 rounded-xs bg-amber-400/70" /> Season Levels
+            <span className="inline-flex items-center gap-1.5 text-sky-300">
+              <span className="w-2.5 h-2.5 rounded-xs bg-sky-400/70" /> Season Levels
             </span>
           </div>
         </div>
@@ -878,16 +878,16 @@ export function XpCalculatorPage() {
                 style={{ height: `${pct}%` }}
                 className={`flex-1 rounded-t-sm transition-opacity hover:opacity-100 ${
                   pt.isInClimb
-                    ? 'bg-lime-400 opacity-95'
+                    ? 'bg-teal-400 opacity-95'
                     : pt.isSeasonLevel
-                    ? 'bg-amber-400/45 opacity-75'
-                    : 'bg-purple-400/35 opacity-60'
+                    ? 'bg-sky-400/50 opacity-75'
+                    : 'bg-slate-600/45 opacity-60'
                 }`}
               />
             );
           })}
         </div>
-        <div className="flex justify-between text-[11px] font-mono-tabular text-purple-200/55">
+        <div className="flex justify-between text-[11px] font-mono-tabular text-slate-400">
           <span>Lv 2</span>
           <span>Cap Lv {plan.season.capLevel}</span>
           <span>Lv {plan.season.maxLevel}</span>
@@ -896,7 +896,7 @@ export function XpCalculatorPage() {
         <button
           type="button"
           onClick={() => setShowTable((v) => !v)}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300 hover:text-teal-200"
         >
           <span>{showTable ? 'Hide milestone table' : `Show ${plan.season.name} XP milestones`}</span>
           {showTable ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -907,9 +907,9 @@ export function XpCalculatorPage() {
             {plan.chartPoints.slice(0, 24).map((pt) => (
               <div
                 key={pt.level}
-                className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-xs flex justify-between font-mono-tabular"
+                className="rounded-xl border border-white/8 bg-[#080d18] px-3 py-2 text-xs flex justify-between font-mono-tabular"
               >
-                <span className="text-purple-200/70">Lv {pt.level}</span>
+                <span className="text-slate-400">Lv {pt.level}</span>
                 <span className="text-white font-semibold">{pt.xp.toLocaleString()}</span>
               </div>
             ))}

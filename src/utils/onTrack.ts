@@ -1,4 +1,5 @@
 import { ROADMAP_MILESTONES, RoadmapMilestone } from '../data/calendarData';
+import { DUNGEONS_DATA, DungeonEntry } from '../data/dungeonsData';
 
 export type PlayStyleId = 'f2p' | 'light' | 'mid' | 'whale';
 
@@ -63,7 +64,7 @@ export const RAID_MILESTONES: ParsedRaidMilestone[] = ROADMAP_MILESTONES.map((m)
 }).filter((x): x is ParsedRaidMilestone => x !== null);
 
 const SEASON_START_DAYS = ROADMAP_MILESTONES.filter(
-  (m) => m.category === 'Seasonal' && /^Season \d+/.test(m.name)
+  (m) => m.category === 'Seasonal' && /\bSeason \d+\b/i.test(m.name)
 )
   .map((m) => m.day)
   .sort((a, b) => a - b);
@@ -289,6 +290,155 @@ export function getDungeonBenchmark(rank: string, day: number): {
   };
 
   return { dungeon: picked.dungeon, byTier };
+}
+
+export interface DungeonDifficultyGate {
+  difficulty: string;
+  recommendedLevel: number;
+  openDay: number;
+  power: number;
+  estimated: boolean;
+}
+
+export interface RankDungeonBenchmark {
+  dungeon: DungeonEntry;
+  openDay: number;
+  season: number;
+  gates: DungeonDifficultyGate[];
+}
+
+export interface DungeonRaidDifficultyStatus extends DungeonDifficultyGate {
+  pct: number;
+  status: RaidReadiness;
+}
+
+export interface DungeonRaidReadinessEntry {
+  dungeon: DungeonEntry;
+  openDay: number;
+  season: number;
+  difficulties: DungeonRaidDifficultyStatus[];
+}
+
+function buildDungeonDifficultyGates(dungeon: DungeonEntry): {
+  openDay: number;
+  gates: DungeonDifficultyGate[];
+  unlockLevel?: number;
+} {
+  const mainRaid = RAID_MILESTONES.find(
+    (r) => r.milestone.name.toLowerCase() === dungeon.name.toLowerCase()
+  );
+  const abyssRaid = RAID_MILESTONES.find(
+    (r) => r.milestone.name.toLowerCase() === `${dungeon.name.toLowerCase()} · abyss`
+  );
+  const rankGate = (REALM_DUNGEON_GATES[dungeon.rank] || []).find(
+    (g) => g.dungeon.toLowerCase() === dungeon.name.toLowerCase()
+  );
+
+  const openDay = mainRaid?.milestone.day ?? 1;
+  const unlockLevel = mainRaid?.modes.find((m) => m.level)?.level;
+
+  const gates: DungeonDifficultyGate[] = dungeon.difficulties.map((df) => {
+    const isAbyssSplit = df.name === 'Abyss' && Boolean(abyssRaid);
+    const diffOpenDay = isAbyssSplit && abyssRaid ? abyssRaid.milestone.day : openDay;
+
+    // Prefer explicit roadmap milestone requirement first, then realm dungeon gate, then ratio estimate
+    const exactMilestone =
+      (isAbyssSplit ? abyssRaid?.modes.find((m) => m.mode === df.name) : undefined) ??
+      mainRaid?.modes.find((m) => m.mode === df.name);
+
+    if (exactMilestone) {
+      return {
+        difficulty: df.name,
+        recommendedLevel: df.recommendedLevel,
+        openDay: diffOpenDay,
+        power: exactMilestone.power,
+        estimated: false,
+      };
+    }
+
+    const explicitGatePower = rankGate?.gates[df.name];
+    if (typeof explicitGatePower === 'number') {
+      return {
+        difficulty: df.name,
+        recommendedLevel: df.recommendedLevel,
+        openDay: diffOpenDay,
+        power: explicitGatePower,
+        estimated: false,
+      };
+    }
+
+    const derived = mainRaid ? getRaidPowerForMode(mainRaid, df.name) : null;
+    if (derived) {
+      return {
+        difficulty: df.name,
+        recommendedLevel: df.recommendedLevel,
+        openDay: diffOpenDay,
+        power: Math.round(derived.power),
+        estimated: derived.estimated,
+      };
+    }
+
+    return {
+      difficulty: df.name,
+      recommendedLevel: df.recommendedLevel,
+      openDay: diffOpenDay,
+      power: 0,
+      estimated: true,
+    };
+  });
+
+  return { openDay, gates, unlockLevel };
+}
+
+export function getRankDungeonBenchmarks(rank: string, day: number): {
+  defaultDungeonName: string;
+  dungeons: RankDungeonBenchmark[];
+} {
+  const defaultBench = getDungeonBenchmark(rank, day);
+  const rankDungeons = DUNGEONS_DATA.filter((d) => d.rank === rank);
+  const dungeons: RankDungeonBenchmark[] = rankDungeons.map((dungeon) => {
+    const { openDay, gates } = buildDungeonDifficultyGates(dungeon);
+    return {
+      dungeon,
+      openDay,
+      season: getSeasonForDay(openDay),
+      gates,
+    };
+  });
+
+  return {
+    defaultDungeonName: defaultBench?.dungeon ?? dungeons[0]?.dungeon.name ?? '',
+    dungeons,
+  };
+}
+
+export function getDungeonRaidsReadiness(
+  currentDay: number,
+  currentPower: number,
+  currentLevel: number
+): DungeonRaidReadinessEntry[] {
+  return DUNGEONS_DATA.map((dungeon) => {
+    const { openDay, gates, unlockLevel } = buildDungeonDifficultyGates(dungeon);
+    const difficulties: DungeonRaidDifficultyStatus[] = gates.map((g) => {
+      const pct = g.power > 0 ? Math.min(100, Math.round((currentPower / g.power) * 100)) : 0;
+      const status =
+        g.power > 0
+          ? getRaidReadiness(g.power, unlockLevel, g.openDay, currentDay, currentPower, currentLevel)
+          : 'locked';
+      return {
+        ...g,
+        pct,
+        status,
+      };
+    });
+
+    return {
+      dungeon,
+      openDay,
+      season: getSeasonForDay(openDay),
+      difficulties,
+    };
+  });
 }
 
 export interface OnTrackSnapshot {

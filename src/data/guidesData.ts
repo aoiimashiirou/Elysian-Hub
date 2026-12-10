@@ -73,7 +73,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
   {
     "id": "start",
     "title": "Your first weeks",
-    "icon": "🧭",
+    "icon": "📖",
     "points": [
       "Follow the **main quests**. They take you to new regions and give the most EXP.",
       "New classes open with your level: **2nd at Lv.44**, **3rd at Lv.82**, **4th at Lv.106**, **5th at Lv.136**, **6th at Lv.172**, **7th at Lv.198** and **8th at Lv.230**.",
@@ -101,7 +101,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "**Herbs** cost no Stamina. Pick them up and cook them into healing food at home."
     ],
     "links": [
-      "/world-map",
+      "/cookbook",
       "/calendar"
     ]
   },
@@ -312,7 +312,7 @@ export const GUIDE_TOPICS: GuideTopic[] = [
       "The day after Chaos Invasion, a merchant visits your home. Spend Chaos Crystals only on the **Primal Forge**, all the way to Immortal."
     ],
     "links": [
-      "/arena",
+      "/class-tier-list",
       "/calendar"
     ]
   },

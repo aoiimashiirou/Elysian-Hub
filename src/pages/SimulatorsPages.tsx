@@ -62,11 +62,11 @@ export function SkillsPage() {
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-xs font-semibold text-purple-300">Game Data · Prydwen Reference</p>
+          <p className="text-xs font-semibold text-sky-300">Game Data · Prydwen Reference</p>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
             Skills Compendium
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Complete database of {SKILLS_COMPENDIUM_ALL.length} Techniques and Charms across Warrior, Knight, Duelist, Mage, Sorcerer, and Sage advancement lines.
           </p>
         </div>
@@ -77,7 +77,7 @@ export function SkillsPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search skills, class, or effect…"
-          className="rounded-xl border border-white/12 bg-[#100a1b] px-4 py-2 text-xs text-white placeholder:text-purple-200/45 focus:outline-none focus:border-purple-400"
+          className="rounded-xl border border-white/12 bg-[#080d18] px-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-teal-400"
         />
       </div>
 
@@ -92,8 +92,8 @@ export function SkillsPage() {
                 onClick={() => setSelectedBranch(br)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors ${
                   selectedBranch === br
-                    ? 'bg-purple-500 text-white'
-                    : 'border border-white/10 bg-[#1a1229] text-purple-200/80 hover:text-white'
+                    ? 'bg-sky-400 text-[#06151c]'
+                    : 'border border-white/10 bg-[#0f172a] text-slate-300 hover:text-white'
                 }`}
               >
                 {br}
@@ -102,14 +102,14 @@ export function SkillsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex p-1 rounded-xl border border-white/10 bg-[#1a1229]">
+            <div className="inline-flex p-1 rounded-xl border border-white/10 bg-[#0f172a]">
               {(['All', 'Technique', 'Charm'] as const).map((k) => (
                 <button
                   key={k}
                   type="button"
                   onClick={() => setSelectedKind(k)}
                   className={`px-3 py-1 rounded-lg text-xs font-medium ${
-                    selectedKind === k ? 'bg-amber-400 text-[#130b1f] font-bold' : 'text-purple-200/75'
+                    selectedKind === k ? 'bg-teal-400 text-[#06151c] font-bold' : 'text-slate-300'
                   }`}
                 >
                   {k}
@@ -117,14 +117,14 @@ export function SkillsPage() {
               ))}
             </div>
 
-            <div className="inline-flex p-1 rounded-xl border border-white/10 bg-[#1a1229]">
+            <div className="inline-flex p-1 rounded-xl border border-white/10 bg-[#0f172a]">
               {(['All', 'Legendary', 'Epic', 'Rare'] as const).map((rar) => (
                 <button
                   key={rar}
                   type="button"
                   onClick={() => setSelectedRarity(rar)}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium ${
-                    selectedRarity === rar ? 'bg-orange-400 text-[#130b1f] font-bold' : 'text-purple-200/75'
+                    selectedRarity === rar ? 'bg-sky-400 text-[#06151c] font-bold' : 'text-slate-300'
                   }`}
                 >
                   {rar}
@@ -143,15 +143,15 @@ export function SkillsPage() {
                 onClick={() => setSelectedElement(el)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
                   selectedElement === el
-                    ? 'border-amber-400 bg-amber-400/15 text-amber-200 font-semibold'
-                    : 'border-white/10 bg-white/[0.03] text-purple-200/70 hover:text-white'
+                    ? 'border-teal-400 bg-teal-400/15 text-teal-200 font-semibold'
+                    : 'border-white/10 bg-white/[0.03] text-slate-300 hover:text-white'
                 }`}
               >
                 {el}
               </button>
             ))}
           </div>
-          <span className="text-xs text-purple-200/70 tabular-nums">
+          <span className="text-xs text-slate-400 tabular-nums">
             Showing <strong className="text-white">{visible.length}</strong> of {filtered.length} matching skills
           </span>
         </div>
@@ -161,9 +161,9 @@ export function SkillsPage() {
         {visible.map((skill) => (
           <article
             key={skill.id}
-            className="rounded-3xl border border-white/10 bg-[#1a1229] p-5 flex items-start gap-4"
+            className="rounded-3xl border border-white/10 bg-[#0f172a] p-5 flex items-start gap-4"
           >
-            <div className="w-12 h-12 rounded-2xl border border-white/10 bg-[#120c1d] flex items-center justify-center p-1 shrink-0">
+            <div className="w-12 h-12 rounded-2xl border border-white/10 bg-[#080d18] flex items-center justify-center p-1 shrink-0">
               {skill.icon ? (
                 <img
                   src={skill.icon}
@@ -171,7 +171,7 @@ export function SkillsPage() {
                   className="w-full h-full object-contain"
                 />
               ) : (
-                <Sparkles className="w-5 h-5 text-purple-300" />
+                <Sparkles className="w-5 h-5 text-teal-300" />
               )}
             </div>
             <div className="space-y-2 flex-1 min-w-0">
@@ -183,8 +183,8 @@ export function SkillsPage() {
                   {skill.rarity}
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-purple-200/70">
-                <span className="text-amber-300 font-semibold">{skill.className}</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                <span className="text-teal-300 font-semibold">{skill.className}</span>
                 <span>·</span>
                 <span>T{skill.rankTier}</span>
                 <span>·</span>
@@ -192,7 +192,7 @@ export function SkillsPage() {
                 <span>·</span>
                 <span>{skill.element}</span>
               </div>
-              <p className="text-xs sm:text-sm text-purple-100/80 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
                 {skill.description}
               </p>
             </div>
@@ -258,18 +258,18 @@ export function BossSimulatorPage() {
   return (
     <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       <div className="space-y-2">
-        <p className="text-xs font-semibold text-amber-300">Fight Lab · Planners</p>
+        <p className="text-xs font-semibold text-sky-300">Fight Lab · Planners</p>
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-white flex items-center gap-3">
-          <Swords className="w-7 h-7 text-amber-400" />
+          <Swords className="w-7 h-7 text-teal-400" />
           <span>Boss Simulator</span>
         </h1>
-        <p className="text-sm text-purple-100/75 max-w-2xl">
+        <p className="text-sm text-slate-300/80 max-w-2xl">
           Take a party of up to six into the Crucible of Hieromon: pick a boss and rank (T1–T8), inspect total DPS, and optimize Techniques and Charms.
         </p>
       </div>
 
       {/* Boss & Tier Controls */}
-      <div className="rounded-3xl border border-white/10 bg-[#1a1229] p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="rounded-3xl border border-white/10 bg-[#0f172a] p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div className="lg:col-span-7 space-y-3">
           <div className="flex flex-wrap gap-2">
             {BOSS_PROFILES.map((b) => (
@@ -279,21 +279,21 @@ export function BossSimulatorPage() {
                 onClick={() => setBossId(b.id)}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
                   bossId === b.id
-                    ? 'bg-amber-400 text-[#130b1f]'
-                    : 'border border-white/10 bg-white/[0.04] text-purple-100 hover:bg-white/[0.08]'
+                    ? 'bg-teal-400 text-[#06151c]'
+                    : 'border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.08]'
                 }`}
               >
                 {b.name} ({b.element})
               </button>
             ))}
           </div>
-          <p className="text-xs text-purple-200/75">
+          <p className="text-xs text-slate-300/80">
             <span className="font-semibold text-white">{activeBoss.title}:</span> {activeBoss.mechanic}
           </p>
         </div>
 
         <div className="lg:col-span-5 space-y-2">
-          <span className="text-xs font-semibold text-purple-200/75 block">Crucible Tier</span>
+          <span className="text-xs font-semibold text-slate-300 block">Crucible Tier</span>
           <div className="grid grid-cols-8 gap-1.5">
             {[1, 2, 3, 4, 5, 6, 7, 8].map((t) => (
               <button
@@ -303,7 +303,7 @@ export function BossSimulatorPage() {
                 className={`py-2 rounded-lg font-mono-tabular text-xs font-bold ${
                   tier === t
                     ? 'bg-rose-500 text-white'
-                    : 'border border-white/10 bg-white/[0.04] text-purple-200/75 hover:text-white'
+                    : 'border border-white/10 bg-white/[0.04] text-slate-300 hover:text-white'
                 }`}
               >
                 T{t}
@@ -315,7 +315,7 @@ export function BossSimulatorPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Party Config */}
-        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-4">
+        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-base font-bold text-white">
               Party Squad ({party.length}/6)
@@ -324,7 +324,7 @@ export function BossSimulatorPage() {
               <button
                 type="button"
                 onClick={addMember}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-3 py-1.5 text-xs font-bold"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-3 py-1.5 text-xs font-bold"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Hero</span>
@@ -336,7 +336,7 @@ export function BossSimulatorPage() {
             {party.map((member) => (
               <div
                 key={member.id}
-                className="rounded-2xl border border-white/8 bg-[#120c1d] p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
+                className="rounded-2xl border border-white/8 bg-[#080d18] p-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center"
               >
                 <div className="sm:col-span-3">
                   <input
@@ -354,7 +354,7 @@ export function BossSimulatorPage() {
                     onChange={(e) =>
                       updateMember(member.id, { fighterClass: e.target.value as FighterClass })
                     }
-                    className="w-full rounded-lg border border-white/10 bg-[#1a1229] px-2 py-1.5 text-xs text-purple-100"
+                    className="w-full rounded-lg border border-white/10 bg-[#0f172a] px-2 py-1.5 text-xs text-slate-200"
                   >
                     {(['Warrior', 'Mage', 'Ranger', 'Priest', 'Rogue'] as FighterClass[]).map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -368,7 +368,7 @@ export function BossSimulatorPage() {
                     onChange={(e) =>
                       updateMember(member.id, { element: e.target.value as ElementType })
                     }
-                    className="w-full rounded-lg border border-white/10 bg-[#1a1229] px-2 py-1.5 text-xs text-purple-100"
+                    className="w-full rounded-lg border border-white/10 bg-[#0f172a] px-2 py-1.5 text-xs text-slate-200"
                   >
                     {(['Pyro', 'Hydro', 'Aero', 'Terra', 'Light', 'Shadow'] as ElementType[]).map((el) => (
                       <option key={el} value={el}>{el}</option>
@@ -385,7 +385,7 @@ export function BossSimulatorPage() {
                     onChange={(e) =>
                       updateMember(member.id, { power: Math.max(1000, Number(e.target.value) || 1000) })
                     }
-                    className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono-tabular text-xs text-amber-300"
+                    className="w-full rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-1.5 font-mono-tabular text-xs text-teal-300"
                   />
                 </div>
                 <div className="sm:col-span-1 flex justify-end">
@@ -394,7 +394,7 @@ export function BossSimulatorPage() {
                     aria-label={`Remove ${member.name}`}
                     onClick={() => removeMember(member.id)}
                     disabled={party.length <= 1}
-                    className="p-1.5 rounded-lg text-purple-300/60 hover:text-rose-400 disabled:opacity-30"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 disabled:opacity-30"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -405,10 +405,10 @@ export function BossSimulatorPage() {
         </div>
 
         {/* Simulation Report */}
-        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-5">
+        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-xs text-purple-200/60">
+              <div className="text-xs text-slate-400">
                 {result.bossName} · Tier {result.tier}
               </div>
               <div className="font-display text-2xl font-extrabold text-white tabular-nums mt-0.5">
@@ -426,45 +426,45 @@ export function BossSimulatorPage() {
 
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3">
-              <div className="text-purple-200/60">Boss Max HP</div>
+              <div className="text-slate-400">Boss Max HP</div>
               <div className="font-mono-tabular font-bold text-white mt-0.5">
                 {result.bossMaxHp.toLocaleString()}
               </div>
             </div>
             <div className="rounded-xl border border-white/8 bg-white/[0.03] p-3">
-              <div className="text-purple-200/60">Estimated DPS</div>
-              <div className="font-mono-tabular font-bold text-amber-300 mt-0.5">
+              <div className="text-slate-400">Estimated DPS</div>
+              <div className="font-mono-tabular font-bold text-teal-300 mt-0.5">
                 {result.dps.toLocaleString()} /s
               </div>
             </div>
           </div>
 
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold text-purple-200/75">Damage Share</p>
+            <p className="text-xs font-semibold text-slate-300">Damage Share</p>
             {result.partyBreakdown.map((b) => (
               <div key={b.name} className="space-y-1 text-xs">
                 <div className="flex justify-between">
                   <span className="text-white font-medium">
-                    {b.name} <span className="text-purple-300/60">· {b.fighterClass}</span>
+                    {b.name} <span className="text-slate-400">· {b.fighterClass}</span>
                   </span>
-                  <span className="font-mono-tabular text-amber-300">{b.sharePct}%</span>
+                  <span className="font-mono-tabular text-teal-300">{b.sharePct}%</span>
                 </div>
                 <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div className="h-full bg-amber-400 rounded-full" style={{ width: `${b.sharePct}%` }} />
+                  <div className="h-full bg-teal-400 rounded-full" style={{ width: `${b.sharePct}%` }} />
                 </div>
               </div>
             ))}
           </div>
 
           <div className="space-y-1.5 pt-2 border-t border-white/8">
-            <p className="text-xs font-semibold text-purple-200/75">Combat Highlights</p>
+            <p className="text-xs font-semibold text-slate-300">Combat Highlights</p>
             <div className="max-h-36 overflow-y-auto space-y-1 pr-1">
               {result.log.slice(0, 8).map((entry, idx) => (
-                <div key={idx} className="text-[11px] text-purple-100/80 flex justify-between gap-2">
+                <div key={idx} className="text-[11px] text-slate-300 flex justify-between gap-2">
                   <span className="truncate">
                     T{entry.turn}: <span className="text-white font-semibold">{entry.actor}</span> used {entry.action}
                   </span>
-                  <span className={`font-mono-tabular shrink-0 ${entry.isCrit ? 'text-amber-300 font-bold' : 'text-purple-200/70'}`}>
+                  <span className={`font-mono-tabular shrink-0 ${entry.isCrit ? 'text-teal-300 font-bold' : 'text-slate-400'}`}>
                     {entry.damage.toLocaleString()}{entry.isCrit ? '!' : ''}
                   </span>
                 </div>
@@ -506,20 +506,20 @@ export function ArenaSimulatorPage() {
             <Shield className="w-7 h-7 text-rose-400" />
             <span>Arena Simulator</span>
           </h1>
-          <p className="text-sm text-purple-100/75 max-w-2xl">
+          <p className="text-sm text-slate-300/80 max-w-2xl">
             Match two squads in 1v1, 2v2, or 4v4 and run up to 1,000 simulated bouts to calculate win probabilities.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex p-1 rounded-xl border border-white/10 bg-[#1a1229]">
+          <div className="inline-flex p-1 rounded-xl border border-white/10 bg-[#0f172a]">
             {(['1v1', '2v2', '4v4'] as const).map((fmt) => (
               <button
                 key={fmt}
                 type="button"
                 onClick={() => setFormat(fmt)}
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-bold ${
-                  format === fmt ? 'bg-rose-500 text-white' : 'text-purple-200/75'
+                  format === fmt ? 'bg-rose-500 text-white' : 'text-slate-300'
                 }`}
               >
                 {fmt}
@@ -529,7 +529,7 @@ export function ArenaSimulatorPage() {
           <button
             type="button"
             onClick={() => setSeedOffset((v) => (v + 1) % 6)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#130b1f] px-4 py-2 text-xs font-bold"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-teal-400 hover:bg-teal-300 text-[#06151c] px-4 py-2 text-xs font-bold"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
             <span>Re-roll Matchup</span>
@@ -538,7 +538,7 @@ export function ArenaSimulatorPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-5">
+        <div className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-5">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2.5">
               <h2 className="text-xs font-bold uppercase tracking-wider text-sky-300">
@@ -548,7 +548,7 @@ export function ArenaSimulatorPage() {
                 <div key={f.id} className="rounded-xl border border-sky-400/20 bg-sky-500/5 p-3 flex justify-between items-center text-xs">
                   <div>
                     <div className="font-bold text-white">{f.name}</div>
-                    <div className="text-purple-200/65">{f.fighterClass} · {f.element}</div>
+                    <div className="text-slate-400">{f.fighterClass} · {f.element}</div>
                   </div>
                   <div className="font-mono-tabular font-semibold text-sky-300">
                     {f.power.toLocaleString()}
@@ -565,7 +565,7 @@ export function ArenaSimulatorPage() {
                 <div key={f.id} className="rounded-xl border border-rose-400/20 bg-rose-500/5 p-3 flex justify-between items-center text-xs">
                   <div>
                     <div className="font-bold text-white">{f.name}</div>
-                    <div className="text-purple-200/65">{f.fighterClass} · {f.element}</div>
+                    <div className="text-slate-400">{f.fighterClass} · {f.element}</div>
                   </div>
                   <div className="font-mono-tabular font-semibold text-rose-300">
                     {f.power.toLocaleString()}
@@ -575,9 +575,9 @@ export function ArenaSimulatorPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-[#120c1d] p-4 space-y-2">
+          <div className="rounded-2xl border border-white/8 bg-[#080d18] p-4 space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-purple-200/70">Simulation batch size</span>
+              <span className="text-slate-400">Simulation batch size</span>
               <span className="font-mono-tabular font-bold text-white">{simCount} fights</span>
             </div>
             <input
@@ -593,14 +593,14 @@ export function ArenaSimulatorPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#1a1229] p-6 space-y-5">
+        <div className="lg:col-span-5 rounded-3xl border border-white/10 bg-[#0f172a] p-6 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-bold text-white">Arena Odds</h2>
             <button
               type="button"
               onClick={() => setSeedOffset(0)}
               aria-label="Reset matchup"
-              className="text-xs text-purple-200/60 hover:text-white inline-flex items-center gap-1"
+              className="text-xs text-slate-400 hover:text-white inline-flex items-center gap-1"
             >
               <RotateCcw className="w-3.5 h-3.5" /> Reset
             </button>
@@ -619,19 +619,19 @@ export function ArenaSimulatorPage() {
                 style={{ width: `${summary.teamAWinRate}%` }}
               />
             </div>
-            <p className="text-xs text-purple-200/65 tabular-nums">
+            <p className="text-xs text-slate-400 tabular-nums">
               {summary.teamAWins} wins vs {summary.teamBWins} losses across {summary.fightsRun} fights · Avg {summary.avgRounds} rounds
             </p>
           </div>
 
-          <div className="rounded-2xl border border-amber-400/20 bg-amber-400/10 p-4 flex items-center justify-between">
-            <span className="text-xs font-medium text-amber-200 flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-amber-400" /> Projected MVP
+          <div className="rounded-2xl border border-teal-400/20 bg-teal-400/10 p-4 flex items-center justify-between">
+            <span className="text-xs font-medium text-teal-200 flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-teal-400" /> Projected MVP
             </span>
             <span className="font-display text-sm font-bold text-white">{summary.mvpName}</span>
           </div>
 
-          <ul className="space-y-2 text-xs text-purple-100/80 pt-1">
+          <ul className="space-y-2 text-xs text-slate-300 pt-1">
             {summary.sampleLog.map((line, i) => (
               <li key={i} className="rounded-xl border border-white/6 bg-white/[0.03] p-2.5">
                 {line}

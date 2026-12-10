@@ -30,8 +30,8 @@ export const DEFAULT_USER_STATE: CompassUserState = {
   redeemedCodes: [],
   classVotes: {},
   fantomonVotes: {},
-  collectedRelics: ['rel-1', 'rel-2'],
-  foundMapPins: ['pin-1'],
+  collectedRelics: [],
+  foundMapPins: [],
   recentPages: [
     { title: 'Calendar', route: '/calendar' },
     { title: 'Gift Codes', route: '/codes' },
@@ -49,9 +49,12 @@ export function loadUserState(): CompassUserState {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('sxs_compass_state_v2');
     if (!raw) return DEFAULT_USER_STATE;
     const parsed = JSON.parse(raw);
+    const rawRelics = Array.isArray(parsed?.collectedRelics) ? parsed.collectedRelics : [];
+    const collectedRelics = rawRelics.filter((id: unknown) => typeof id === 'string' && id.startsWith('treasure_'));
     return {
       ...DEFAULT_USER_STATE,
       ...parsed,
+      collectedRelics,
       giftCodes: Array.isArray(parsed?.giftCodes) ? parsed.giftCodes : [],
       classVotes: parsed?.classVotes && typeof parsed.classVotes === 'object' ? parsed.classVotes : {},
       fantomonVotes: parsed?.fantomonVotes && typeof parsed.fantomonVotes === 'object' ? parsed.fantomonVotes : {},
